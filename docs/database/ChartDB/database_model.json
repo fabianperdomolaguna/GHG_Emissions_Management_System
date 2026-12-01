@@ -1,0 +1,1014 @@
+{
+  "id": "0",
+  "name": "Diagram 1",
+  "createdAt": "2026-11-25T13:04:05.783Z",
+  "updatedAt": "2026-11-30T15:50:23.686Z",
+  "databaseType": "sql_server",
+  "tables": [
+    {
+      "id": "1",
+      "name": "scopes",
+      "x": 347.12500000000006,
+      "y": -147.6249866485595,
+      "fields": [
+        {
+          "id": "2",
+          "name": "id",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795628822490
+        },
+        {
+          "id": "3",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795628836329,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "4",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795628844323,
+          "characterMaximumLength": "max"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "5",
+          "name": "",
+          "fieldIds": [
+            "2"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795628822490
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795628822490,
+      "isView": false,
+      "order": 8,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "6",
+      "name": "source_emissions",
+      "x": -319.42667528696177,
+      "y": -140.87187828299903,
+      "fields": [
+        {
+          "id": "7",
+          "name": "id",
+          "type": {
+            "id": "uniqueidentifier",
+            "name": "uniqueidentifier"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795623300154
+        },
+        {
+          "id": "8",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795623322489,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "9",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795623341201,
+          "characterMaximumLength": "max"
+        },
+        {
+          "id": "10",
+          "name": "emissions_category_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795623366533
+        },
+        {
+          "id": "11",
+          "name": "location_id",
+          "type": {
+            "id": "uniqueidentifier",
+            "name": "uniqueidentifier"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795623408852
+        }
+      ],
+      "indexes": [
+        {
+          "id": "12",
+          "name": "",
+          "fieldIds": [
+            "7"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795623300154
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795623300154,
+      "isView": false,
+      "order": 3,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "13",
+      "name": "units",
+      "x": -357.44260287648285,
+      "y": 357.4646782940481,
+      "fields": [
+        {
+          "id": "14",
+          "name": "id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795628992783,
+          "increment": true
+        },
+        {
+          "id": "15",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795629013845,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "16",
+          "name": "symbol",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795817287332,
+          "characterMaximumLength": "10"
+        },
+        {
+          "id": "17",
+          "name": "category",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795629021160,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "18",
+          "name": "",
+          "fieldIds": [
+            "14"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795628992783
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795628992783,
+      "isView": false,
+      "order": 9,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "19",
+      "name": "gas_activity_source",
+      "x": -329.6956701147847,
+      "y": 150.75000000000006,
+      "fields": [
+        {
+          "id": "20",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795621877897,
+          "increment": true
+        },
+        {
+          "id": "21",
+          "name": "gas_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795621897319
+        },
+        {
+          "id": "22",
+          "name": "source_emission_id",
+          "type": {
+            "id": "uniqueidentifier",
+            "name": "uniqueidentifier"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795623042030
+        }
+      ],
+      "indexes": [
+        {
+          "id": "23",
+          "name": "",
+          "fieldIds": [
+            "20"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795621877897
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795621877897,
+      "isView": false,
+      "order": 2,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "24",
+      "name": "emissions_categories",
+      "x": 17.399304024330064,
+      "y": -156.74618243516937,
+      "fields": [
+        {
+          "id": "25",
+          "name": "id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795628645511
+        },
+        {
+          "id": "26",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795628715667,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "27",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795628726163,
+          "characterMaximumLength": "max"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "28",
+          "name": "",
+          "fieldIds": [
+            "25"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795628645512
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795628645511,
+      "isView": false,
+      "order": 7,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "29",
+      "name": "locations",
+      "x": 37.85293793387535,
+      "y": 19.875013351440487,
+      "fields": [
+        {
+          "id": "30",
+          "name": "id",
+          "type": {
+            "id": "uniqueidentifier",
+            "name": "uniqueidentifier"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795628169863
+        },
+        {
+          "id": "31",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795628217486,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "32",
+          "name": "company_id",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795628226925
+        }
+      ],
+      "indexes": [
+        {
+          "id": "33",
+          "name": "",
+          "fieldIds": [
+            "30"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795628169863
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795628169863,
+      "isView": false,
+      "order": 5,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "34",
+      "name": "monthly_activity_levels",
+      "x": 54.299522707738475,
+      "y": 248.455710461227,
+      "fields": [
+        {
+          "id": "35",
+          "name": "gas_activity_source_id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795984846991
+        },
+        {
+          "id": "36",
+          "name": "unit_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795985035603
+        },
+        {
+          "id": "37",
+          "name": "year",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795984902523
+        },
+        {
+          "id": "38",
+          "name": "month",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795984903325
+        },
+        {
+          "id": "39",
+          "name": "activity_level",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795984868960,
+          "precision": 16,
+          "scale": 4
+        },
+        {
+          "id": "40",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795985014383,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "41",
+          "name": "",
+          "fieldIds": [
+            "35",
+            "36",
+            "37",
+            "38"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795985124423
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795984730286,
+      "isView": false,
+      "order": 11,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "42",
+      "name": "companies",
+      "x": 350.53226781909063,
+      "y": 19.964678294048134,
+      "fields": [
+        {
+          "id": "43",
+          "name": "id",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795628503285
+        },
+        {
+          "id": "44",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795628519534,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "45",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795628576655,
+          "characterMaximumLength": "max"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "46",
+          "name": "",
+          "fieldIds": [
+            "43"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795628503285
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795628503285,
+      "isView": false,
+      "order": 6,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "47",
+      "name": "emissions",
+      "x": -684.1249999999998,
+      "y": -157.62498664855954,
+      "fields": [
+        {
+          "id": "48",
+          "name": "id",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795623871296,
+          "increment": true
+        },
+        {
+          "id": "49",
+          "name": "emission_value",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624041951,
+          "precision": 16,
+          "scale": 4
+        },
+        {
+          "id": "50",
+          "name": "unit_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624065374
+        },
+        {
+          "id": "51",
+          "name": "calc_date",
+          "type": {
+            "id": "smalldatetime",
+            "name": "smalldatetime"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624098463
+        },
+        {
+          "id": "52",
+          "name": "year",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624317267
+        },
+        {
+          "id": "53",
+          "name": "month",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624336629
+        },
+        {
+          "id": "54",
+          "name": "source_emission_id",
+          "type": {
+            "id": "uniqueidentifier",
+            "name": "uniqueidentifier"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624362538
+        },
+        {
+          "id": "55",
+          "name": "gas_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795624413075
+        }
+      ],
+      "indexes": [
+        {
+          "id": "56",
+          "name": "",
+          "fieldIds": [
+            "48"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795623871296
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795623871296,
+      "isView": false,
+      "order": 4,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "57",
+      "name": "gases",
+      "x": -686.25,
+      "y": 182.5,
+      "fields": [
+        {
+          "id": "58",
+          "name": "id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795619968971,
+          "increment": true
+        },
+        {
+          "id": "59",
+          "name": "name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": false,
+          "createdAt": 1795620872528,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "60",
+          "name": "description",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1795620925843,
+          "characterMaximumLength": "max"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "61",
+          "name": "",
+          "fieldIds": [
+            "58"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795619968971
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795619968971,
+      "isView": false,
+      "order": 0,
+      "schema": "dbo",
+      "checkConstraints": [],
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "62",
+      "name": "scopes_categories",
+      "x": 134.31250000000006,
+      "y": -347.6951889991759,
+      "fields": [
+        {
+          "id": "63",
+          "name": "emissions_category_id",
+          "type": {
+            "id": "smallint",
+            "name": "smallint"
+          },
+          "unique": true,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795969107182
+        },
+        {
+          "id": "64",
+          "name": "scope_id",
+          "type": {
+            "id": "tinyint",
+            "name": "tinyint"
+          },
+          "unique": false,
+          "nullable": false,
+          "primaryKey": true,
+          "createdAt": 1795969134667
+        }
+      ],
+      "indexes": [
+        {
+          "id": "65",
+          "name": "",
+          "fieldIds": [
+            "63",
+            "64"
+          ],
+          "unique": true,
+          "isPrimaryKey": true,
+          "createdAt": 1795976149683
+        }
+      ],
+      "color": "#8eb7ff",
+      "createdAt": 1795969069143,
+      "isView": false,
+      "order": 10,
+      "schema": "dbo",
+      "diagramId": "tf0rxab5v1we",
+      "checkConstraints": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "66",
+      "name": "FK_emissions_gases_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "57",
+      "targetSchema": "dbo",
+      "targetTableId": "47",
+      "sourceFieldId": "58",
+      "targetFieldId": "55",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987917047,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "67",
+      "name": "FK_emissions_source_emissions_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "6",
+      "targetSchema": "dbo",
+      "targetTableId": "47",
+      "sourceFieldId": "7",
+      "targetFieldId": "54",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987795477,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "68",
+      "name": "FK_emissions_units_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "13",
+      "targetSchema": "dbo",
+      "targetTableId": "47",
+      "sourceFieldId": "14",
+      "targetFieldId": "50",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987829390,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "69",
+      "name": "FK_gas_activity_source_gases_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "57",
+      "targetSchema": "dbo",
+      "targetTableId": "19",
+      "sourceFieldId": "58",
+      "targetFieldId": "21",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987880607,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "70",
+      "name": "FK_gas_activity_source_source_emissions_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "6",
+      "targetSchema": "dbo",
+      "targetTableId": "19",
+      "sourceFieldId": "7",
+      "targetFieldId": "22",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987648132,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "71",
+      "name": "FK_locations_companies_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "42",
+      "targetSchema": "dbo",
+      "targetTableId": "29",
+      "sourceFieldId": "43",
+      "targetFieldId": "32",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987504359,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "72",
+      "name": "FK_monthly_activity_levels_gas_activity_source_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "19",
+      "targetSchema": "dbo",
+      "targetTableId": "34",
+      "sourceFieldId": "20",
+      "targetFieldId": "35",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987698676,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "73",
+      "name": "FK_monthly_activity_levels_units_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "13",
+      "targetSchema": "dbo",
+      "targetTableId": "34",
+      "sourceFieldId": "14",
+      "targetFieldId": "36",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987738133,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "74",
+      "name": "FK_scopes_categories_emissions_categories_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "24",
+      "targetSchema": "dbo",
+      "targetTableId": "62",
+      "sourceFieldId": "25",
+      "targetFieldId": "63",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987437871,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "75",
+      "name": "FK_scopes_categories_scopes_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "1",
+      "targetSchema": "dbo",
+      "targetTableId": "62",
+      "sourceFieldId": "2",
+      "targetFieldId": "64",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987332119,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "76",
+      "name": "FK_source_emissions_emissions_categories_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "24",
+      "targetSchema": "dbo",
+      "targetTableId": "6",
+      "sourceFieldId": "25",
+      "targetFieldId": "10",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987554882,
+      "diagramId": "tf0rxab5v1we"
+    },
+    {
+      "id": "77",
+      "name": "FK_source_emissions_locations_id",
+      "sourceSchema": "dbo",
+      "sourceTableId": "29",
+      "targetSchema": "dbo",
+      "targetTableId": "6",
+      "sourceFieldId": "30",
+      "targetFieldId": "11",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1795987594541,
+      "diagramId": "tf0rxab5v1we"
+    }
+  ],
+  "dependencies": [],
+  "areas": [],
+  "customTypes": [],
+  "notes": []
+}

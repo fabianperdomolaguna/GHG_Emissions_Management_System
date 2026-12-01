@@ -1,0 +1,62 @@
+services:
+  backend:
+    image: mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble
+    container_name: dotnet_api
+    userns_mode: keep-id
+    volumes:
+      - ..:/workspaces:cached,z
+    working_dir: /workspaces/src/backend
+    command: sleep infinity
+    networks:
+    - backend
+    depends_on:
+      mssql:
+        condition: service_healthy
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: mssql
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Mssql_Dev11!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 3g
+    cpus: 2
+    healthcheck:
+      test: 
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Mssql_Dev11!' -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.Frontend
+    container_name: angular_web
+    userns_mode: keep-id
+    init: true
+    volumes:
+      - ..:/workspaces:cached,z
+      - frontend_node_modules:/workspaces/src/frontend/cem_web_app/node_modules
+    working_dir: /workspaces/src/frontend
+    command: sleep infinity
+
+volumes:
+  frontend_node_modules:
+  mssql_data:
+
+networks:
+  backend:
+    driver: bridge

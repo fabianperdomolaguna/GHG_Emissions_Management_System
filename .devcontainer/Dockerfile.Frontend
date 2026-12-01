@@ -1,0 +1,14 @@
+FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm
+
+RUN npx get-pnpm
+
+RUN mkdir -p /home/node/.local/share \
+    /home/node/.config \
+    /workspaces/src/frontend/cem_web_app/node_modules \
+    && chown -R node:node /home/node/.local \
+    /home/node/.config \
+    /workspaces
+
+USER node
+
+RUN curl -fsSL https://vite.plus | bash

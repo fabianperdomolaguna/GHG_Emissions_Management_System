@@ -1,0 +1,83 @@
+Table "dbo"."scopes" {
+  "id" smallint [pk, not null]
+  "name" varchar(255) [unique, not null]
+  "description" varchar(500)
+}
+
+Table "dbo"."source_emissions" {
+  "id" uniqueidentifier [pk, not null]
+  "name" varchar(255) [not null]
+  "description" varchar(500)
+  "emissions_category_id" smallint [not null, ref: > "dbo"."emissions_categories"."id"]
+  "location_id" uniqueidentifier [not null, ref: > "dbo"."locations"."id"]
+}
+
+Table "dbo"."units" {
+  "id" smallint [pk, not null, increment]
+  "name" varchar(255) [unique, not null]
+  "symbol" varchar(10) [unique, not null]
+  "category" varchar(255)
+}
+
+Table "dbo"."gas_activity_source" {
+  "id" bigint [pk, not null, increment]
+  "gas_id" smallint [not null, ref: > "dbo"."gases"."id"]
+  "source_emission_id" uniqueidentifier [not null, ref: > "dbo"."source_emissions"."id"]
+}
+
+Table "dbo"."emissions_categories" {
+  "id" smallint [pk, not null]
+  "name" varchar(255) [unique, not null]
+  "description" varchar(500)
+}
+
+Table "dbo"."locations" {
+  "id" uniqueidentifier [pk, not null]
+  "name" varchar(255) [unique, not null]
+  "company_id" smallint [not null, ref: > "dbo"."companies"."id"]
+}
+
+Table "dbo"."monthly_activity_levels" {
+  "gas_activity_source_id" bigint [not null, ref: > "dbo"."gas_activity_source"."id"]
+  "unit_id" smallint [not null, ref: > "dbo"."units"."id"]
+  "year" smallint [not null]
+  "month" smallint [not null]
+  "activity_level" numeric(16,4) [not null]
+  "description" varchar(255)
+
+  Indexes {
+    (gas_activity_source_id, unit_id, year, month) [pk]
+  }
+}
+
+Table "dbo"."companies" {
+  "id" smallint [pk, not null]
+  "name" varchar(255) [unique, not null]
+  "description" varchar(500)
+}
+
+Table "dbo"."emissions" {
+  "id" bigint [pk, not null, increment]
+  "emission_value" numeric(16,4) [not null]
+  "unit_id" smallint [not null, ref: > "dbo"."units"."id"]
+  "calc_date" smalldatetime [not null]
+  "year" smallint [not null]
+  "month" smallint [not null]
+  "source_emission_id" uniqueidentifier [not null, ref: > "dbo"."source_emissions"."id"]
+  "gas_id" smallint [not null, ref: > "dbo"."gases"."id"]
+}
+
+Table "dbo"."gases" {
+  "id" smallint [pk, not null, increment]
+  "name" varchar(255) [unique, not null]
+  "description" varchar(500)
+}
+
+Table "dbo"."scopes_categories" {
+  "emissions_category_id" smallint [not null, ref: > "dbo"."emissions_categories"."id"]
+  "scope_id" smallint [not null, ref: > "dbo"."scopes"."id"]
+
+  Indexes {
+    (emissions_category_id, scope_id) [pk]
+  }
+}

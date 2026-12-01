@@ -1,0 +1,1005 @@
+{
+  "name": "emissions_data",
+  "tables": [
+    {
+      "name": "companies",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "tinyint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(MAX)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_companies",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "companies",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_companies_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "companies",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_companies",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "companies",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_companies_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "companies",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scopes",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "tinyint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(MAX)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_scopes",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "scopes",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_scopes_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "scopes",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_scopes",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "scopes",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_scopes_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "scopes",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "emissions_categories",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(MAX)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_emissions_categories",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "emissions_categories",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_emissions_categories_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "emissions_categories",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_emissions_categories",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "emissions_categories",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_emissions_categories_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "emissions_categories",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "symbol",
+          "type": "varchar(10)",
+          "nullable": false
+        },
+        {
+          "name": "category",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_units",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "units",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_units_symbol",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ symbol ]",
+          "table": "units",
+          "columns": [
+            "symbol"
+          ]
+        },
+        {
+          "name": "UQ_units_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "units",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_units",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "units",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_units_symbol",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ symbol ]",
+          "table": "units",
+          "columns": [
+            "symbol"
+          ]
+        },
+        {
+          "name": "UQ_units_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "units",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gases",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(MAX)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_gases",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "gases",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_gases_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "gases",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_gases",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "gases",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_gases_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "gases",
+          "columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "locations",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "company_id",
+          "type": "tinyint",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_locations",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "locations",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_locations_name",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "locations",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_locations",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "locations",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_locations_name",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name ]",
+          "table": "locations",
+          "columns": [
+            "name"
+          ]
+        },
+        {
+          "name": "FK_locations_companies",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(company_id) REFERENCES companies(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "locations",
+          "referenced_table": "companies",
+          "columns": [
+            "company_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scopes_categories",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "emissions_category_id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "scope_id",
+          "type": "tinyint",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_scopes_categories",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ emissions_category_id, scope_id ]",
+          "table": "scopes_categories",
+          "columns": [
+            "emissions_category_id",
+            "scope_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_scopes_categories",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ emissions_category_id, scope_id ]",
+          "table": "scopes_categories",
+          "columns": [
+            "emissions_category_id",
+            "scope_id"
+          ]
+        },
+        {
+          "name": "FK_scope_categories_emissions_categories",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(emissions_category_id) REFERENCES emissions_categories(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "scopes_categories",
+          "referenced_table": "emissions_categories",
+          "columns": [
+            "emissions_category_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_scope_categories_scopes",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(scope_id) REFERENCES scopes(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "scopes_categories",
+          "referenced_table": "scopes",
+          "columns": [
+            "scope_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "source_emissions",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "varchar(255)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(MAX)",
+          "nullable": true
+        },
+        {
+          "name": "emissions_category_id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "location_id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_source_emissions",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "source_emissions",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_source_emissions_name_source_emissions_location_id",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name, location_id ]",
+          "table": "source_emissions",
+          "columns": [
+            "name",
+            "location_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_source_emissions",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "source_emissions",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_source_emissions_name_source_emissions_location_id",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ name, location_id ]",
+          "table": "source_emissions",
+          "columns": [
+            "name",
+            "location_id"
+          ]
+        },
+        {
+          "name": "FK_source_emissions_emissions_categories",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(emissions_category_id) REFERENCES emissions_categories(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "source_emissions",
+          "referenced_table": "emissions_categories",
+          "columns": [
+            "emissions_category_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_source_emissions_locations",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(location_id) REFERENCES locations(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "source_emissions",
+          "referenced_table": "locations",
+          "columns": [
+            "location_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gas_activity_source",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "gas_id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "source_emission_id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_gas_activity_source",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "gas_activity_source",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_gas_activity_source_gas_id_source_emission_id",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ gas_id, source_emission_id ]",
+          "table": "gas_activity_source",
+          "columns": [
+            "gas_id",
+            "source_emission_id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_gas_activity_source",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "gas_activity_source",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "UQ_gas_activity_source_gas_id_source_emission_id",
+          "type": "UNIQUE",
+          "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ gas_id, source_emission_id ]",
+          "table": "gas_activity_source",
+          "columns": [
+            "gas_id",
+            "source_emission_id"
+          ]
+        },
+        {
+          "name": "FK_gas_activity_source_gases",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(gas_id) REFERENCES gases(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "gas_activity_source",
+          "referenced_table": "gases",
+          "columns": [
+            "gas_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_gas_activity_source_source_emissions",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(source_emission_id) REFERENCES source_emissions(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "gas_activity_source",
+          "referenced_table": "source_emissions",
+          "columns": [
+            "source_emission_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "monthly_activity_levels",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "gas_activity_source_id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "unit_id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "month",
+          "type": "tinyint",
+          "nullable": false
+        },
+        {
+          "name": "activity_level",
+          "type": "numeric(16,4)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_monthly_activity_levels",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ gas_activity_source_id, unit_id, year, month ]",
+          "table": "monthly_activity_levels",
+          "columns": [
+            "gas_activity_source_id",
+            "unit_id",
+            "year",
+            "month"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_monthly_activity_levels",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ gas_activity_source_id, unit_id, year, month ]",
+          "table": "monthly_activity_levels",
+          "columns": [
+            "gas_activity_source_id",
+            "unit_id",
+            "year",
+            "month"
+          ]
+        },
+        {
+          "name": "FK_monthly_activity_levels_gas_activity_source",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(gas_activity_source_id) REFERENCES gas_activity_source(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "monthly_activity_levels",
+          "referenced_table": "gas_activity_source",
+          "columns": [
+            "gas_activity_source_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_monthly_activity_levels_units",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(unit_id) REFERENCES units(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "monthly_activity_levels",
+          "referenced_table": "units",
+          "columns": [
+            "unit_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "emissions",
+      "type": "BASIC TABLE",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "name": "emission_value",
+          "type": "numeric(16,4)",
+          "nullable": false
+        },
+        {
+          "name": "unit_id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "calc_date",
+          "type": "smalldatetime",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "name": "month",
+          "type": "tinyint",
+          "nullable": false
+        },
+        {
+          "name": "source_emission_id",
+          "type": "uniqueidentifier",
+          "nullable": false
+        },
+        {
+          "name": "gas_id",
+          "type": "smallint",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PK_emissions",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "emissions",
+          "columns": [
+            "id"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "name": "PK_emissions",
+          "type": "PRIMARY KEY",
+          "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
+          "table": "emissions",
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_emissions_gases",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(gas_id) REFERENCES gases(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "emissions",
+          "referenced_table": "gases",
+          "columns": [
+            "gas_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_emissions_source_emissions",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(source_emission_id) REFERENCES source_emissions(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "emissions",
+          "referenced_table": "source_emissions",
+          "columns": [
+            "source_emission_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "FK_emissions_units",
+          "type": "FOREIGN KEY",
+          "def": "FOREIGN KEY(unit_id) REFERENCES units(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "table": "emissions",
+          "referenced_table": "units",
+          "columns": [
+            "unit_id"
+          ],
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "locations",
+      "columns": [
+        "company_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "companies",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "scopes_categories",
+      "columns": [
+        "emissions_category_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "emissions_categories",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "scopes_categories",
+      "columns": [
+        "scope_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "scopes",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "source_emissions",
+      "columns": [
+        "emissions_category_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "emissions_categories",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "source_emissions",
+      "columns": [
+        "location_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "locations",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "gas_activity_source",
+      "columns": [
+        "gas_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "gases",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "gas_activity_source",
+      "columns": [
+        "source_emission_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "source_emissions",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "monthly_activity_levels",
+      "columns": [
+        "gas_activity_source_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "gas_activity_source",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "monthly_activity_levels",
+      "columns": [
+        "unit_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "units",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "emissions",
+      "columns": [
+        "gas_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "gases",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "emissions",
+      "columns": [
+        "source_emission_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "source_emissions",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    },
+    {
+      "table": "emissions",
+      "columns": [
+        "unit_id"
+      ],
+      "cardinality": "zero_or_more",
+      "parent_table": "units",
+      "parent_columns": [
+        "id"
+      ],
+      "parent_cardinality": "exactly_one",
+      "def": ""
+    }
+  ],
+  "driver": {
+    "name": "sqlserver",
+    "database_version": "Microsoft SQL Server 2025 (RTM-CU11) (KB5129223) - 17.0.5065.9 (X64) \n\tNov  4 2026 14:59:40 \n\tCopyright (C) 2025 Microsoft Corporation\n\tEnterprise Developer Edition (64-bit) on Linux (Ubuntu 24.04.5 LTS) \u003cX64\u003e",
+    "meta": {
+      "dict": {
+        "Functions": "Stored procedures and functions"
+      }
+    }
+  }
+}

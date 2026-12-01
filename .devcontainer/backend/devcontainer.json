@@ -1,0 +1,68 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/dotnet
+{
+	"name": "Emissions Management | Backend",
+  	"dockerComposeFile": "../compose.yml",
+  	"service": "backend",
+    "runServices": [
+        "backend",
+		"mssql"
+    ],
+	"workspaceFolder": "/workspaces",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"mssql.connections": [
+          			{
+            			"server": "mssql,1433",
+            			"database": "master",
+            			"authenticationType": "SqlLogin",
+            			"user": "sa",
+            			"password": "",
+            			"emptyPasswordInput": false,
+            			"savePassword": false,
+            			"profileName": "mssql-container",
+            			"trustServerCertificate": true
+          			}
+        		]
+			},
+			"extensions": [
+				"ms-dotnettools.csdevkit",
+				"ms-azuretools.vscode-docker",
+				"redhat.vscode-yaml",
+				"ms-mssql.mssql"
+			]
+		}
+	},
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [
+		5101,
+		7037
+	],
+	"portsAttributes": {
+		"5101": {
+			"protocol": "http",
+			"label": "ASP .NET Core - HTTP"
+		},
+		"7037": {
+			"protocol": "https",
+			"label": "ASP .NET Core - HTTPS"
+		}
+	},
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": {
+		"certs": "dotnet dev-certs https",
+		"tbls": "bash -c 'set -e; ARCH=$(dpkg --print-architecture); curl -fSL -o /tmp/tbls.deb \"https://github.com/k1LoW/tbls/releases/download/v1.97.0/tbls_1.97.0-1_${ARCH}.deb\"; sudo dpkg -i /tmp/tbls.deb; rm -f /tmp/tbls.deb'"
+	}
+
+	// Configure tool-specific properties.
+	// "customizations": {},
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}
