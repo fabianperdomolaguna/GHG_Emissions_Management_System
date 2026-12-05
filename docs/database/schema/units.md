@@ -7,7 +7,7 @@
 | id | smallint |  | false | [monthly_activity_levels](monthly_activity_levels.md) [emissions](emissions.md) |  |  |
 | name | varchar(255) |  | false |  |  |  |
 | symbol | varchar(10) |  | false |  |  |  |
-| category | varchar(255) |  | true |  |  |  |
+| category | varchar(255) |  | false |  |  |  |
 
 ## Constraints
 

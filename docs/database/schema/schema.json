@@ -200,7 +200,7 @@
         {
           "name": "category",
           "type": "varchar(255)",
-          "nullable": true
+          "nullable": false
         }
       ],
       "indexes": [
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "gas_activity_source",
+      "name": "gas_activity_sources",
       "type": "BASIC TABLE",
       "columns": [
         {
@@ -576,7 +576,7 @@
         {
           "name": "PK_gas_activity_source",
           "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "columns": [
             "id"
           ]
@@ -584,7 +584,7 @@
         {
           "name": "UQ_gas_activity_source_gas_id_source_emission_id",
           "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ gas_id, source_emission_id ]",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "columns": [
             "gas_id",
             "source_emission_id"
@@ -596,7 +596,7 @@
           "name": "PK_gas_activity_source",
           "type": "PRIMARY KEY",
           "def": "CLUSTERED, unique, part of a PRIMARY KEY constraint, [ id ]",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "columns": [
             "id"
           ]
@@ -605,7 +605,7 @@
           "name": "UQ_gas_activity_source_gas_id_source_emission_id",
           "type": "UNIQUE",
           "def": "NONCLUSTERED, unique, part of a UNIQUE constraint, [ gas_id, source_emission_id ]",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "columns": [
             "gas_id",
             "source_emission_id"
@@ -615,7 +615,7 @@
           "name": "FK_gas_activity_source_gases",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY(gas_id) REFERENCES gases(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "referenced_table": "gases",
           "columns": [
             "gas_id"
@@ -628,7 +628,7 @@
           "name": "FK_gas_activity_source_source_emissions",
           "type": "FOREIGN KEY",
           "def": "FOREIGN KEY(source_emission_id) REFERENCES source_emissions(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
-          "table": "gas_activity_source",
+          "table": "gas_activity_sources",
           "referenced_table": "source_emissions",
           "columns": [
             "source_emission_id"
@@ -703,9 +703,9 @@
         {
           "name": "FK_monthly_activity_levels_gas_activity_source",
           "type": "FOREIGN KEY",
-          "def": "FOREIGN KEY(gas_activity_source_id) REFERENCES gas_activity_source(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
+          "def": "FOREIGN KEY(gas_activity_source_id) REFERENCES gas_activity_sources(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION",
           "table": "monthly_activity_levels",
-          "referenced_table": "gas_activity_source",
+          "referenced_table": "gas_activity_sources",
           "columns": [
             "gas_activity_source_id"
           ],
@@ -902,7 +902,7 @@
       "def": ""
     },
     {
-      "table": "gas_activity_source",
+      "table": "gas_activity_sources",
       "columns": [
         "gas_id"
       ],
@@ -915,7 +915,7 @@
       "def": ""
     },
     {
-      "table": "gas_activity_source",
+      "table": "gas_activity_sources",
       "columns": [
         "source_emission_id"
       ],
@@ -933,7 +933,7 @@
         "gas_activity_source_id"
       ],
       "cardinality": "zero_or_more",
-      "parent_table": "gas_activity_source",
+      "parent_table": "gas_activity_sources",
       "parent_columns": [
         "id"
       ],

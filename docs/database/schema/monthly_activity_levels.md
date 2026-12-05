@@ -4,7 +4,7 @@
 
 | Name | Type | Default | Nullable | Children | Parents | Comment |
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
-| gas_activity_source_id | bigint |  | false |  | [gas_activity_source](gas_activity_source.md) |  |
+| gas_activity_source_id | bigint |  | false |  | [gas_activity_sources](gas_activity_sources.md) |  |
 | unit_id | smallint |  | false |  | [units](units.md) |  |
 | year | smallint |  | false |  |  |  |
 | month | tinyint |  | false |  |  |  |
@@ -16,7 +16,7 @@
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
 | PK_monthly_activity_levels | PRIMARY KEY | CLUSTERED, unique, part of a PRIMARY KEY constraint, [ gas_activity_source_id, unit_id, year, month ] |
-| FK_monthly_activity_levels_gas_activity_source | FOREIGN KEY | FOREIGN KEY(gas_activity_source_id) REFERENCES gas_activity_source(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION |
+| FK_monthly_activity_levels_gas_activity_source | FOREIGN KEY | FOREIGN KEY(gas_activity_source_id) REFERENCES gas_activity_sources(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION |
 | FK_monthly_activity_levels_units | FOREIGN KEY | FOREIGN KEY(unit_id) REFERENCES units(id) ON UPDATE NO_ACTION ON DELETE NO_ACTION |
 
 ## Indexes

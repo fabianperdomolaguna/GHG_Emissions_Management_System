@@ -4,7 +4,7 @@
 
 | Name | Type | Default | Nullable | Children | Parents | Comment |
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
-| id | smallint |  | false | [gas_activity_source](gas_activity_source.md) [emissions](emissions.md) |  |  |
+| id | smallint |  | false | [gas_activity_sources](gas_activity_sources.md) [emissions](emissions.md) |  |  |
 | name | varchar(255) |  | false |  |  |  |
 | description | varchar(MAX) |  | true |  |  |  |
 

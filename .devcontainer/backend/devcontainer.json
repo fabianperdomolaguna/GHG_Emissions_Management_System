@@ -57,7 +57,8 @@
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": {
 		"certs": "dotnet dev-certs https",
-		"tbls": "bash -c 'set -e; ARCH=$(dpkg --print-architecture); curl -fSL -o /tmp/tbls.deb \"https://github.com/k1LoW/tbls/releases/download/v1.97.0/tbls_1.97.0-1_${ARCH}.deb\"; sudo dpkg -i /tmp/tbls.deb; rm -f /tmp/tbls.deb'"
+		"tbls": "bash -c 'set -e; ARCH=$(dpkg --print-architecture); curl -fSL -o /tmp/tbls.deb \"https://github.com/k1LoW/tbls/releases/download/v1.97.0/tbls_1.97.0-1_${ARCH}.deb\"; sudo dpkg -i /tmp/tbls.deb; rm -f /tmp/tbls.deb'",
+		"dotnet_restore": "dotnet restore /workspaces/src/backend/Carbon_Emissions_Management.slnx"
 	}
 
 	// Configure tool-specific properties.

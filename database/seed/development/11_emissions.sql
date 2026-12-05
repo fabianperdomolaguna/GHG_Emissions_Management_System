@@ -54,7 +54,7 @@ SELECT
     gas.[source_emission_id],
     gas.[gas_id]
 FROM [monthly_activity_levels] AS mal
-INNER JOIN [gas_activity_source] AS gas
+INNER JOIN [gas_activity_sources] AS gas
     ON mal.[gas_activity_source_id] = gas.[id]
 INNER JOIN [gases] AS g
     ON gas.[gas_id] = g.[id]

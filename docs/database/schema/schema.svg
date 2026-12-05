@@ -189,35 +189,35 @@
 <path fill="none" stroke="black" d="M1124.29,-532.81C1116.2,-494.75 1061.05,-507.79 1042.21,-464.8 1025.4,-426.45 999.34,-370.6 1041.21,-370.6"/>
 <polygon fill="black" stroke="black" points="1124.28,-532.71 1120.77,-543.1 1124.79,-538.02 1125.21,-542.33 1125.21,-542.33 1125.21,-542.33 1124.79,-538.02 1129.73,-542.23 1124.28,-532.71"/>
 </g>
-<!-- gas_activity_source -->
+<!-- gas_activity_sources -->
 <g id="node9" class="node">
-<title>gas_activity_source</title>
-<polygon fill="#efefef" stroke="none" points="816.23,-1025.4 816.23,-1061 1102.33,-1061 1102.33,-1025.4 816.23,-1025.4"/>
-<polygon fill="none" stroke="black" points="816.23,-1025.4 816.23,-1061 1102.33,-1061 1102.33,-1025.4 816.23,-1025.4"/>
-<text text-anchor="start" x="823.23" y="-1038.8" font-family="Arial Bold" font-size="18.00">gas_activity_source</text>
-<text text-anchor="start" x="966.18" y="-1038.8" font-family="Arial" font-size="14.00">    </text>
-<text text-anchor="start" x="997.3" y="-1038.8" font-family="Arial" font-size="14.00" fill="#666666">[BASIC TABLE]</text>
-<polygon fill="none" stroke="black" points="816.23,-994.6 816.23,-1025.4 1102.33,-1025.4 1102.33,-994.6 816.23,-994.6"/>
-<text text-anchor="start" x="823.23" y="-1006.8" font-family="Arial" font-size="14.00">id </text>
-<text text-anchor="start" x="838.01" y="-1006.8" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="816.23,-963.8 816.23,-994.6 1102.33,-994.6 1102.33,-963.8 816.23,-963.8"/>
-<text text-anchor="start" x="823.23" y="-976" font-family="Arial" font-size="14.00">gas_id </text>
-<text text-anchor="start" x="868.37" y="-976" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
-<polygon fill="none" stroke="black" points="816.23,-933 816.23,-963.8 1102.33,-963.8 1102.33,-933 816.23,-933"/>
-<text text-anchor="start" x="823.23" y="-945.2" font-family="Arial" font-size="14.00">source_emission_id </text>
-<text text-anchor="start" x="950.85" y="-945.2" font-family="Arial" font-size="14.00" fill="#666666">[uniqueidentifier]</text>
+<title>gas_activity_sources</title>
+<polygon fill="#efefef" stroke="none" points="812.72,-1025.4 812.72,-1061 1105.83,-1061 1105.83,-1025.4 812.72,-1025.4"/>
+<polygon fill="none" stroke="black" points="812.72,-1025.4 812.72,-1061 1105.83,-1061 1105.83,-1025.4 812.72,-1025.4"/>
+<text text-anchor="start" x="819.72" y="-1038.8" font-family="Arial Bold" font-size="18.00">gas_activity_sources</text>
+<text text-anchor="start" x="969.68" y="-1038.8" font-family="Arial" font-size="14.00">    </text>
+<text text-anchor="start" x="1000.8" y="-1038.8" font-family="Arial" font-size="14.00" fill="#666666">[BASIC TABLE]</text>
+<polygon fill="none" stroke="black" points="812.72,-994.6 812.72,-1025.4 1105.83,-1025.4 1105.83,-994.6 812.72,-994.6"/>
+<text text-anchor="start" x="819.72" y="-1006.8" font-family="Arial" font-size="14.00">id </text>
+<text text-anchor="start" x="834.51" y="-1006.8" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="812.72,-963.8 812.72,-994.6 1105.83,-994.6 1105.83,-963.8 812.72,-963.8"/>
+<text text-anchor="start" x="819.72" y="-976" font-family="Arial" font-size="14.00">gas_id </text>
+<text text-anchor="start" x="864.87" y="-976" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
+<polygon fill="none" stroke="black" points="812.72,-933 812.72,-963.8 1105.83,-963.8 1105.83,-933 812.72,-933"/>
+<text text-anchor="start" x="819.72" y="-945.2" font-family="Arial" font-size="14.00">source_emission_id </text>
+<text text-anchor="start" x="947.34" y="-945.2" font-family="Arial" font-size="14.00" fill="#666666">[uniqueidentifier]</text>
 </g>
-<!-- gas_activity_source&#45;&gt;gases -->
+<!-- gas_activity_sources&#45;&gt;gases -->
 <g id="edge6" class="edge">
-<title>gas_activity_source:gas_id&#45;&gt;gases:id</title>
-<path fill="none" stroke="black" d="M804.87,-978.58C684.72,-962.79 1031.47,-651.8 886.35,-651.8"/>
-<polygon fill="black" stroke="black" points="804.91,-978.58 814.62,-983.67 810.24,-978.9 814.56,-979.16 814.56,-979.16 814.56,-979.16 810.24,-978.9 815.16,-974.69 804.91,-978.58"/>
+<title>gas_activity_sources:gas_id&#45;&gt;gases:id</title>
+<path fill="none" stroke="black" d="M801.35,-978.58C681.09,-962.79 1031.8,-651.8 886.35,-651.8"/>
+<polygon fill="black" stroke="black" points="801.41,-978.58 811.12,-983.67 806.73,-978.9 811.06,-979.16 811.06,-979.16 811.06,-979.16 806.73,-978.9 811.66,-974.69 801.41,-978.58"/>
 </g>
-<!-- gas_activity_source&#45;&gt;source_emissions -->
+<!-- gas_activity_sources&#45;&gt;source_emissions -->
 <g id="edge7" class="edge">
-<title>gas_activity_source:source_emission_id&#45;&gt;source_emissions:id</title>
-<path fill="none" stroke="black" d="M1113.21,-945.56C1123.76,-936.82 1110.72,-909.67 1102.33,-889.8 1074.83,-824.62 1017.5,-842.07 990.21,-776.8 974.06,-738.17 947.34,-682.6 989.21,-682.6"/>
-<polygon fill="black" stroke="black" points="1113.26,-945.55 1102.41,-943.98 1108.14,-947.02 1103.97,-948.22 1103.97,-948.22 1103.97,-948.22 1108.14,-947.02 1104.9,-952.63 1113.26,-945.55"/>
+<title>gas_activity_sources:source_emission_id&#45;&gt;source_emissions:id</title>
+<path fill="none" stroke="black" d="M1116.72,-945.56C1127.32,-936.8 1114.37,-909.61 1105.83,-889.8 1077.39,-823.81 1018.44,-842.88 990.21,-776.8 973.76,-738.3 947.34,-682.6 989.21,-682.6"/>
+<polygon fill="black" stroke="black" points="1116.77,-945.54 1105.91,-943.98 1111.64,-947.02 1107.48,-948.22 1107.48,-948.22 1107.48,-948.22 1111.64,-947.02 1108.4,-952.63 1116.77,-945.54"/>
 </g>
 <!-- monthly_activity_levels -->
 <g id="node10" class="node">
@@ -252,62 +252,62 @@
 <path fill="none" stroke="black" d="M460.66,-1392.67C408.61,-1321.15 262.91,-667.2 222.36,-667.2"/>
 <polygon fill="black" stroke="black" points="460.59,-1392.62 465.68,-1402.33 464.79,-1395.91 468.19,-1398.59 468.19,-1398.59 468.19,-1398.59 464.79,-1395.91 471.23,-1395.25 460.59,-1392.62"/>
 </g>
-<!-- monthly_activity_levels&#45;&gt;gas_activity_source -->
+<!-- monthly_activity_levels&#45;&gt;gas_activity_sources -->
 <g id="edge8" class="edge">
-<title>monthly_activity_levels:gas_activity_source_id&#45;&gt;gas_activity_source:id</title>
-<path fill="none" stroke="black" d="M797.67,-1427.93C869.25,-1397.64 725.39,-1010 815.23,-1010"/>
-<polygon fill="black" stroke="black" points="797.99,-1427.87 787.33,-1425.32 792.75,-1428.86 788.5,-1429.67 788.5,-1429.67 788.5,-1429.67 792.75,-1428.86 789.01,-1434.16 797.99,-1427.87"/>
+<title>monthly_activity_levels:gas_activity_source_id&#45;&gt;gas_activity_sources:id</title>
+<path fill="none" stroke="black" d="M797.65,-1427.93C868.94,-1397.64 721.93,-1010 811.72,-1010"/>
+<polygon fill="black" stroke="black" points="797.99,-1427.86 787.33,-1425.32 792.75,-1428.86 788.5,-1429.67 788.5,-1429.67 788.5,-1429.67 792.75,-1428.86 789.01,-1434.16 797.99,-1427.86"/>
 </g>
 <!-- emissions -->
 <g id="node11" class="node">
 <title>emissions</title>
-<polygon fill="#efefef" stroke="none" points="467.1,-1102.4 467.1,-1138 711.46,-1138 711.46,-1102.4 467.1,-1102.4"/>
-<polygon fill="none" stroke="black" points="467.1,-1102.4 467.1,-1138 711.46,-1138 711.46,-1102.4 467.1,-1102.4"/>
-<text text-anchor="start" x="489.2" y="-1115.8" font-family="Arial Bold" font-size="18.00">emissions</text>
-<text text-anchor="start" x="560.21" y="-1115.8" font-family="Arial" font-size="14.00">    </text>
-<text text-anchor="start" x="591.32" y="-1115.8" font-family="Arial" font-size="14.00" fill="#666666">[BASIC TABLE]</text>
-<polygon fill="none" stroke="black" points="467.1,-1071.6 467.1,-1102.4 711.46,-1102.4 711.46,-1071.6 467.1,-1071.6"/>
-<text text-anchor="start" x="474.1" y="-1083.8" font-family="Arial" font-size="14.00">id </text>
-<text text-anchor="start" x="488.89" y="-1083.8" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="467.1,-1040.8 467.1,-1071.6 711.46,-1071.6 711.46,-1040.8 467.1,-1040.8"/>
-<text text-anchor="start" x="474.1" y="-1053" font-family="Arial" font-size="14.00">emission_value </text>
-<text text-anchor="start" x="574.49" y="-1053" font-family="Arial" font-size="14.00" fill="#666666">[numeric(16,4)]</text>
-<polygon fill="none" stroke="black" points="467.1,-1010 467.1,-1040.8 711.46,-1040.8 711.46,-1010 467.1,-1010"/>
-<text text-anchor="start" x="474.1" y="-1022.2" font-family="Arial" font-size="14.00">unit_id </text>
-<text text-anchor="start" x="519.24" y="-1022.2" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
-<polygon fill="none" stroke="black" points="467.1,-979.2 467.1,-1010 711.46,-1010 711.46,-979.2 467.1,-979.2"/>
-<text text-anchor="start" x="474.1" y="-991.4" font-family="Arial" font-size="14.00">calc_date </text>
-<text text-anchor="start" x="537.92" y="-991.4" font-family="Arial" font-size="14.00" fill="#666666">[smalldatetime]</text>
-<polygon fill="none" stroke="black" points="467.1,-948.4 467.1,-979.2 711.46,-979.2 711.46,-948.4 467.1,-948.4"/>
-<text text-anchor="start" x="474.1" y="-960.6" font-family="Arial" font-size="14.00">year </text>
-<text text-anchor="start" x="505.22" y="-960.6" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
-<polygon fill="none" stroke="black" points="467.1,-917.6 467.1,-948.4 711.46,-948.4 711.46,-917.6 467.1,-917.6"/>
-<text text-anchor="start" x="474.1" y="-929.8" font-family="Arial" font-size="14.00">month </text>
-<text text-anchor="start" x="516.9" y="-929.8" font-family="Arial" font-size="14.00" fill="#666666">[tinyint]</text>
-<polygon fill="none" stroke="black" points="467.1,-886.8 467.1,-917.6 711.46,-917.6 711.46,-886.8 467.1,-886.8"/>
-<text text-anchor="start" x="474.1" y="-899" font-family="Arial" font-size="14.00">source_emission_id </text>
-<text text-anchor="start" x="601.72" y="-899" font-family="Arial" font-size="14.00" fill="#666666">[uniqueidentifier]</text>
-<polygon fill="none" stroke="black" points="467.1,-856 467.1,-886.8 711.46,-886.8 711.46,-856 467.1,-856"/>
-<text text-anchor="start" x="474.1" y="-868.2" font-family="Arial" font-size="14.00">gas_id </text>
-<text text-anchor="start" x="519.24" y="-868.2" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
+<polygon fill="#efefef" stroke="none" points="464.1,-1102.4 464.1,-1138 708.46,-1138 708.46,-1102.4 464.1,-1102.4"/>
+<polygon fill="none" stroke="black" points="464.1,-1102.4 464.1,-1138 708.46,-1138 708.46,-1102.4 464.1,-1102.4"/>
+<text text-anchor="start" x="486.2" y="-1115.8" font-family="Arial Bold" font-size="18.00">emissions</text>
+<text text-anchor="start" x="557.21" y="-1115.8" font-family="Arial" font-size="14.00">    </text>
+<text text-anchor="start" x="588.32" y="-1115.8" font-family="Arial" font-size="14.00" fill="#666666">[BASIC TABLE]</text>
+<polygon fill="none" stroke="black" points="464.1,-1071.6 464.1,-1102.4 708.46,-1102.4 708.46,-1071.6 464.1,-1071.6"/>
+<text text-anchor="start" x="471.1" y="-1083.8" font-family="Arial" font-size="14.00">id </text>
+<text text-anchor="start" x="485.89" y="-1083.8" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="464.1,-1040.8 464.1,-1071.6 708.46,-1071.6 708.46,-1040.8 464.1,-1040.8"/>
+<text text-anchor="start" x="471.1" y="-1053" font-family="Arial" font-size="14.00">emission_value </text>
+<text text-anchor="start" x="571.49" y="-1053" font-family="Arial" font-size="14.00" fill="#666666">[numeric(16,4)]</text>
+<polygon fill="none" stroke="black" points="464.1,-1010 464.1,-1040.8 708.46,-1040.8 708.46,-1010 464.1,-1010"/>
+<text text-anchor="start" x="471.1" y="-1022.2" font-family="Arial" font-size="14.00">unit_id </text>
+<text text-anchor="start" x="516.24" y="-1022.2" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
+<polygon fill="none" stroke="black" points="464.1,-979.2 464.1,-1010 708.46,-1010 708.46,-979.2 464.1,-979.2"/>
+<text text-anchor="start" x="471.1" y="-991.4" font-family="Arial" font-size="14.00">calc_date </text>
+<text text-anchor="start" x="534.92" y="-991.4" font-family="Arial" font-size="14.00" fill="#666666">[smalldatetime]</text>
+<polygon fill="none" stroke="black" points="464.1,-948.4 464.1,-979.2 708.46,-979.2 708.46,-948.4 464.1,-948.4"/>
+<text text-anchor="start" x="471.1" y="-960.6" font-family="Arial" font-size="14.00">year </text>
+<text text-anchor="start" x="502.22" y="-960.6" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
+<polygon fill="none" stroke="black" points="464.1,-917.6 464.1,-948.4 708.46,-948.4 708.46,-917.6 464.1,-917.6"/>
+<text text-anchor="start" x="471.1" y="-929.8" font-family="Arial" font-size="14.00">month </text>
+<text text-anchor="start" x="513.9" y="-929.8" font-family="Arial" font-size="14.00" fill="#666666">[tinyint]</text>
+<polygon fill="none" stroke="black" points="464.1,-886.8 464.1,-917.6 708.46,-917.6 708.46,-886.8 464.1,-886.8"/>
+<text text-anchor="start" x="471.1" y="-899" font-family="Arial" font-size="14.00">source_emission_id </text>
+<text text-anchor="start" x="598.72" y="-899" font-family="Arial" font-size="14.00" fill="#666666">[uniqueidentifier]</text>
+<polygon fill="none" stroke="black" points="464.1,-856 464.1,-886.8 708.46,-886.8 708.46,-856 464.1,-856"/>
+<text text-anchor="start" x="471.1" y="-868.2" font-family="Arial" font-size="14.00">gas_id </text>
+<text text-anchor="start" x="516.24" y="-868.2" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
 </g>
 <!-- emissions&#45;&gt;units -->
 <g id="edge12" class="edge">
 <title>emissions:unit_id&#45;&gt;units:id</title>
-<path fill="none" stroke="black" d="M455.93,-1024.92C365.87,-1015.86 435.69,-882.19 361.28,-812.8 330.37,-783.98 303.85,-805.98 273.28,-776.8 234.42,-739.72 276.07,-667.2 222.36,-667.2"/>
-<polygon fill="black" stroke="black" points="455.78,-1024.91 465.55,-1029.88 461.11,-1025.16 465.43,-1025.37 465.43,-1025.37 465.43,-1025.37 461.11,-1025.16 465.98,-1020.89 455.78,-1024.91"/>
+<path fill="none" stroke="black" d="M452.67,-1024.89C363.23,-1015.61 433.06,-882.44 359.28,-812.8 329.14,-784.36 303.14,-805.53 273.28,-776.8 234.58,-739.56 276.07,-667.2 222.36,-667.2"/>
+<polygon fill="black" stroke="black" points="452.78,-1024.89 462.55,-1029.88 458.11,-1025.15 462.43,-1025.37 462.43,-1025.37 462.43,-1025.37 458.11,-1025.15 462.99,-1020.89 452.78,-1024.89"/>
 </g>
 <!-- emissions&#45;&gt;gases -->
 <g id="edge10" class="edge">
 <title>emissions:gas_id&#45;&gt;gases:id</title>
-<path fill="none" stroke="black" d="M722.56,-870.42C794.56,-854.58 608.32,-651.8 702.21,-651.8"/>
-<polygon fill="black" stroke="black" points="722.74,-870.4 712.36,-866.89 717.43,-870.92 713.12,-871.34 713.12,-871.34 713.12,-871.34 717.43,-870.92 713.23,-875.85 722.74,-870.4"/>
+<path fill="none" stroke="black" d="M719.56,-870.42C791.74,-854.58 608.37,-651.8 702.21,-651.8"/>
+<polygon fill="black" stroke="black" points="719.74,-870.4 709.36,-866.89 714.43,-870.92 710.12,-871.34 710.12,-871.34 710.12,-871.34 714.43,-870.92 710.22,-875.85 719.74,-870.4"/>
 </g>
 <!-- emissions&#45;&gt;source_emissions -->
 <g id="edge11" class="edge">
 <title>emissions:source_emission_id&#45;&gt;source_emissions:id</title>
-<path fill="none" stroke="black" d="M722.68,-900.88C753.5,-891.72 730.24,-837.37 764.28,-812.8 827.95,-766.83 874.1,-823.45 937.28,-776.8 975.74,-748.4 941.4,-682.6 989.21,-682.6"/>
-<polygon fill="black" stroke="black" points="722.71,-900.87 712.21,-897.69 717.42,-901.56 713.12,-902.11 713.12,-902.11 713.12,-902.11 717.42,-901.56 713.37,-906.62 722.71,-900.87"/>
+<path fill="none" stroke="black" d="M719.61,-900.88C750.19,-891.71 726.46,-837.32 760.28,-812.8 825.27,-765.68 872.59,-824.34 937.28,-776.8 975.8,-748.49 941.4,-682.6 989.21,-682.6"/>
+<polygon fill="black" stroke="black" points="719.71,-900.86 709.21,-897.69 714.42,-901.55 710.12,-902.11 710.12,-902.11 710.12,-902.11 714.42,-901.55 710.37,-906.62 719.71,-900.86"/>
 </g>
 </g>
 </svg>

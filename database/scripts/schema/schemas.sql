@@ -47,7 +47,7 @@ CREATE TABLE [units] (
     [id] SMALLINT IDENTITY(1,1) NOT NULL,
     [name] VARCHAR(255) NOT NULL,
     [symbol] VARCHAR(10) NOT NULL,
-    [category] VARCHAR(255) NULL,
+    [category] VARCHAR(255) NOT NULL,
     CONSTRAINT [PK_units] PRIMARY KEY ([id]),
     CONSTRAINT [UQ_units_name] UNIQUE ([name]),
     CONSTRAINT [UQ_units_symbol] UNIQUE ([symbol])
@@ -109,7 +109,7 @@ CREATE TABLE [source_emissions] (
 );
 GO
 
-CREATE TABLE [gas_activity_source] (
+CREATE TABLE [gas_activity_sources] (
     [id] BIGINT IDENTITY(1,1) NOT NULL,
     [gas_id] SMALLINT NOT NULL,
     [source_emission_id] UNIQUEIDENTIFIER NOT NULL,
@@ -136,7 +136,7 @@ CREATE TABLE [monthly_activity_levels] (
         PRIMARY KEY ([gas_activity_source_id], [unit_id], [year], [month]),
     CONSTRAINT [FK_monthly_activity_levels_gas_activity_source] 
         FOREIGN KEY ([gas_activity_source_id])
-        REFERENCES [gas_activity_source] ([id]),
+        REFERENCES [gas_activity_sources] ([id]),
     CONSTRAINT [FK_monthly_activity_levels_units] 
         FOREIGN KEY ([unit_id])
         REFERENCES [units] ([id])

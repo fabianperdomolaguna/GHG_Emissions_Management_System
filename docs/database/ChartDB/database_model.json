@@ -2,7 +2,7 @@
   "id": "0",
   "name": "Diagram 1",
   "createdAt": "2026-11-25T13:04:05.783Z",
-  "updatedAt": "2026-11-30T15:50:23.686Z",
+  "updatedAt": "2026-12-02T22:32:49.515Z",
   "databaseType": "sql_server",
   "tables": [
     {
@@ -237,7 +237,7 @@
     },
     {
       "id": "19",
-      "name": "gas_activity_source",
+      "name": "gas_activity_sources",
       "x": -329.6956701147847,
       "y": 150.75000000000006,
       "fields": [

@@ -1,2 +1,2 @@
-dsn: sqlserver://sa:Mssql_Dev11!@mssql:1433/emissions_data
+dsn: sqlserver://sa:${MSSQL_SA_PASSWORD}@mssql:1433/emissions_data
 docPath: docs/database/schema

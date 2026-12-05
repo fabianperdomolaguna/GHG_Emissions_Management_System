@@ -12,7 +12,7 @@
 | [locations](locations.md) | 3 |  | BASIC TABLE |
 | [scopes_categories](scopes_categories.md) | 2 |  | BASIC TABLE |
 | [source_emissions](source_emissions.md) | 5 |  | BASIC TABLE |
-| [gas_activity_source](gas_activity_source.md) | 3 |  | BASIC TABLE |
+| [gas_activity_sources](gas_activity_sources.md) | 3 |  | BASIC TABLE |
 | [monthly_activity_levels](monthly_activity_levels.md) | 6 |  | BASIC TABLE |
 | [emissions](emissions.md) | 8 |  | BASIC TABLE |
 

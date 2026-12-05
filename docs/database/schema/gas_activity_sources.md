@@ -1,4 +1,4 @@
-# gas_activity_source
+# gas_activity_sources
 
 ## Columns
 
@@ -26,7 +26,7 @@
 
 ## Relations
 
-![er](gas_activity_source.svg)
+![er](gas_activity_sources.svg)
 
 ---
 

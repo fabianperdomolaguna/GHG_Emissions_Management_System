@@ -32,7 +32,7 @@ INNER JOIN [locations] AS loc
 INNER JOIN [source_emissions] AS se
     ON se.[name] = ss.[source_name]
    AND se.[location_id] = loc.[id]
-INNER JOIN [gas_activity_source] AS gas
+INNER JOIN [gas_activity_sources] AS gas
     ON gas.[source_emission_id] = se.[id]
 INNER JOIN [gases] AS g
     ON gas.[gas_id] = g.[id]

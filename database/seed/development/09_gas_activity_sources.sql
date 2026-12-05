@@ -1,7 +1,7 @@
 USE [emissions_data];
 GO
 
-INSERT INTO [gas_activity_source] ([gas_id], [source_emission_id])
+INSERT INTO [gas_activity_sources] ([gas_id], [source_emission_id])
 SELECT
     g.[id]  AS [gas_id],
     se.[id] AS [source_emission_id]

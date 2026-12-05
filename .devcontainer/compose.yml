@@ -2,9 +2,17 @@ services:
   backend:
     image: mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble
     container_name: dotnet_api
-    userns_mode: keep-id
+    group_add:
+      - "0"
+    environment:
+      ConnectionStrings__EmissionsData: "Server=mssql,1433;Database=emissions_data;User ID=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+      TESTCONTAINERS_HOST_OVERRIDE: "host.docker.internal"
     volumes:
-      - ..:/workspaces:cached,z
+      - ..:/workspaces:cached
+      # Docker Desktop only. On a native Docker Engine use /var/run/docker.sock
+      # instead: this path does not exist there and Docker would mount an empty
+      # directory, making Testcontainers fail with a confusing socket error.
+      - ${HOME}/.docker/desktop/docker.sock:/var/run/docker.sock
     working_dir: /workspaces/src/backend
     command: sleep infinity
     networks:
@@ -14,12 +22,12 @@ services:
         condition: service_healthy
 
   mssql:
-    image: mcr.microsoft.com/mssql/server:2025-latest
+    image: mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04
     container_name: mssql
     restart: unless-stopped
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "Mssql_Dev11!"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
       MSSQL_PID: "Developer"
     ports:
       - "1433:1433"
@@ -34,7 +42,7 @@ services:
     healthcheck:
       test: 
         - CMD-SHELL
-        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Mssql_Dev11!' -C -Q "SELECT 1" || exit 1
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" || exit 1
       interval: 10s
       timeout: 5s
       retries: 10
@@ -45,10 +53,9 @@ services:
       context: .
       dockerfile: Dockerfile.Frontend
     container_name: angular_web
-    userns_mode: keep-id
     init: true
     volumes:
-      - ..:/workspaces:cached,z
+      - ..:/workspaces:cached
       - frontend_node_modules:/workspaces/src/frontend/cem_web_app/node_modules
     working_dir: /workspaces/src/frontend
     command: sleep infinity

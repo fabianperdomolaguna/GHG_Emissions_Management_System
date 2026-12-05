@@ -19,7 +19,7 @@ Table "dbo"."units" {
   "category" varchar(255)
 }
 
-Table "dbo"."gas_activity_source" {
+Table "dbo"."gas_activity_sources" {
   "id" bigint [pk, not null, increment]
   "gas_id" smallint [not null, ref: > "dbo"."gases"."id"]
   "source_emission_id" uniqueidentifier [not null, ref: > "dbo"."source_emissions"."id"]
@@ -38,7 +38,7 @@ Table "dbo"."locations" {
 }
 
 Table "dbo"."monthly_activity_levels" {
-  "gas_activity_source_id" bigint [not null, ref: > "dbo"."gas_activity_source"."id"]
+  "gas_activity_source_id" bigint [not null, ref: > "dbo"."gas_activity_sources"."id"]
   "unit_id" smallint [not null, ref: > "dbo"."units"."id"]
   "year" smallint [not null]
   "month" smallint [not null]
