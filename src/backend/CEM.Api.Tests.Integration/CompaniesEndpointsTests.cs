@@ -1,143 +1,104 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Json;
 using CEM.Api.DataContext;
 using CEM.Api.Domain.Entities;
 using CEM.Api.Endpoints;
+using CEM.Api.Tests.Integration.Data;
 using CEM.Api.Tests.Integration.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CEM.Api.Tests.Integration;
 
 [Collection(SqlServerCollection.Name)]
-public sealed class CompaniesEndpointsTests(
-    SqlServerFixture sqlServer)
-    : IntegrationTestBase(sqlServer)
+public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
 {
     [Fact]
-    public async Task GetCompanies_ShouldReturnAllCompanies()
+    public async Task GetCompanies_ShouldIncludeCreatedCompaniesOrderedByName()
     {
-        // Arrange
-        await using (var scope = Factory.Services.CreateAsyncScope())
+        var prefix = Guid.NewGuid().ToString("N")[..8];
+        var nameB = $"{prefix}-Company-B";
+        var nameA = $"{prefix}-Company-A";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider
-                .GetRequiredService<CemDbContext>();
-
-            await db.Database.ExecuteSqlRawAsync("DELETE FROM Companies");
-
-            db.Companies.AddRange(
-                new Company
-                {
-                    Name = "Company B",
-                    Description = "Second company"
-                },
-                new Company
-                {
-                    Name = "Company A",
-                    Description = "First company"
-                });
-
-            await db.SaveChangesAsync();
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            await TestData.CreateCompanyAsync(db, nameB, "Second company");
+            await TestData.CreateCompanyAsync(db, nameA, "First company");
         }
 
-        // Act
-        var response = await Client.GetAsync("/api/companies");
+        var response = await sqlServer.Client.GetAsync("/api/companies");
 
-        // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
-        var companies = await response.Content
-            .ReadFromJsonAsync<List<Company>>();
-
+        var companies = await response.Content.ReadFromJsonAsync<List<CompanyResponse>>();
         Assert.NotNull(companies);
-        Assert.Equal(2, companies.Count);
 
-        Assert.Equal("Company A", companies[0].Name);
-        Assert.Equal("Company B", companies[1].Name);
+        var filtered = companies
+            .Where(c => c.Name == nameA || c.Name == nameB)
+            .ToList();
+
+        Assert.Equal(2, filtered.Count);
+        Assert.Equal(nameA, filtered[0].Name);
+        Assert.Equal(nameB, filtered[1].Name);
     }
 
-        [Fact]
+    [Fact]
     public async Task GetCompanyById_ShouldReturnCompany()
     {
-        // Arrange
         byte companyId;
+        var name = $"Company By Id {Guid.NewGuid():N}";
 
-        await using (var scope = Factory.Services.CreateAsyncScope())
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider
-                .GetRequiredService<CemDbContext>();
-
-            var company = new Company
-            {
-                Name = "Company By Id",
-                Description = "Company description"
-            };
-
-            await db.Database.ExecuteSqlRawAsync(
-                "DELETE FROM Companies");
-
-            db.Companies.Add(company);
-            await db.SaveChangesAsync();
-
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, name, "Company description");
             companyId = company.Id;
         }
 
-        // Act
-        var response = await Client.GetAsync($"/api/companies/{companyId}");
+        var response = await sqlServer.Client.GetAsync($"/api/companies/{companyId}");
 
-        // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
-        var companyResponse = await response.Content
-            .ReadFromJsonAsync<Company>();
-
+        var companyResponse = await response.Content.ReadFromJsonAsync<CompanyResponse>();
         Assert.NotNull(companyResponse);
         Assert.Equal(companyId, companyResponse.Id);
-        Assert.Equal("Company By Id", companyResponse.Name);
+        Assert.Equal(name, companyResponse.Name);
     }
 
     [Fact]
     public async Task GetCompanyById_ShouldReturnNotFound_WhenCompanyDoesNotExist()
     {
-        // Act
-        var response = await Client.GetAsync("/api/companies/255");
+        var response = await sqlServer.Client.GetAsync("/api/companies/255");
 
-        // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Theory]
     [InlineData(256)]
-    [InlineData(300)]
     [InlineData(-1)]
     public async Task GetCompanyById_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
     {
-        // Act
-        var response = await Client.GetAsync($"/api/companies/{id}");
+        var response = await sqlServer.Client.GetAsync($"/api/companies/{id}");
 
-        // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnCreated_WhenRequestIsValid()
     {
-        // Arrange
         var request = new CreateCompanyRequest(
-            "New Company",
+            $"New Company {Guid.NewGuid():N}",
             "Company description");
 
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
             request);
 
-        // Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
 
-        var company = await response.Content.ReadFromJsonAsync<Company>();
-
+        var company = await response.Content.ReadFromJsonAsync<CompanyResponse>();
         Assert.NotNull(company);
         Assert.True(company.Id > 0);
         Assert.Equal(request.Name, company.Name);
@@ -151,147 +112,100 @@ public sealed class CompaniesEndpointsTests(
     [Fact]
     public async Task CreateCompany_ShouldReturnBadRequest_WhenNameIsEmpty()
     {
-        // Arrange
-        var request = new CreateCompanyRequest(
-            "",
-            "Company description");
+        var request = new CreateCompanyRequest("", "Company description");
 
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
             request);
 
-        // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnBadRequest_WhenBodyIsMalformedJson()
     {
-        // Arrange
         using var content = new StringContent(
             "{\"name\": \"Acme\",",
             Encoding.UTF8,
             "application/json");
 
-        // Act
-        var response = await Client.PostAsync("/api/companies", content);
+        var response = await sqlServer.Client.PostAsync("/api/companies", content);
 
-        // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnBadRequest_WhenNameExceedsSchemaLimit()
     {
-        // Arrange
         var request = new CreateCompanyRequest(
             new string('A', 300),
             "Company description");
 
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
             request);
 
-        // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnConflict_WhenNameAlreadyExists()
     {
-        // Arrange
         var companyName = $"Existing Company {Guid.NewGuid():N}";
 
-        await using (var scope = Factory.Services.CreateAsyncScope())
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider
-                .GetRequiredService<CemDbContext>();
-
-            db.Companies.Add(new Company
-            {
-                Name = companyName,
-                Description = "Original description"
-            });
-
-            await db.SaveChangesAsync();
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            await TestData.CreateCompanyAsync(db, companyName, "Original description");
         }
 
-        var request = new CreateCompanyRequest(
-            companyName,
-            "Another description");
-
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            request);
+            new CreateCompanyRequest(companyName, "Another description"));
 
-        // Assert
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(409, body.GetProperty("status").GetInt32());
+        Assert.Equal(CompanyErrors.DuplicateName.Description, body.GetProperty("title").GetString());
+        Assert.Equal(CompanyErrors.DuplicateName.Code, body.GetProperty("code").GetString());
+        Assert.False(body.TryGetProperty("type", out _));
+        Assert.False(body.TryGetProperty("traceId", out _));
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnConflict_WhenNameDiffersOnlyByTrailingSpace()
     {
-        // Arrange
         var companyName = $"Trailing Space {Guid.NewGuid():N}";
 
-        await using (var scope = Factory.Services.CreateAsyncScope())
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider
-                .GetRequiredService<CemDbContext>();
-
-            db.Companies.Add(new Company
-            {
-                Name = companyName,
-                Description = "Original description"
-            });
-
-            await db.SaveChangesAsync();
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            await TestData.CreateCompanyAsync(db, companyName, "Original description");
         }
 
-        var request = new CreateCompanyRequest(
-            $"{companyName} ",
-            "Another description");
-
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            request);
+            new CreateCompanyRequest($"{companyName} ", "Another description"));
 
-        // Assert
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
 
     [Fact]
     public async Task CreateCompany_ShouldReturnConflict_WhenNameExistsWithDifferentCase()
     {
-        // Arrange
-        await using (var scope = Factory.Services.CreateAsyncScope())
+        var companyName = $"Case Company {Guid.NewGuid():N}";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider
-                .GetRequiredService<CemDbContext>();
-
-            db.Companies.Add(new Company
-            {
-                Name = "Existing Company",
-                Description = "Original description"
-            });
-
-            await db.SaveChangesAsync();
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            await TestData.CreateCompanyAsync(db, companyName, "Original description");
         }
 
-        var request = new CreateCompanyRequest(
-            "EXISTING COMPANY",
-            "Another description");
-
-        // Act
-        var response = await Client.PostAsJsonAsync(
+        var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            request);
+            new CreateCompanyRequest(companyName.ToUpperInvariant(), "Another description"));
 
-        // Assert
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
 }

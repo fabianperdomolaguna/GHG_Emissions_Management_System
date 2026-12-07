@@ -8,36 +8,30 @@ public sealed class SqlServerFixture : IAsyncLifetime
         "mcr.microsoft.com/mssql/server:2025-CU11-ubuntu-24.04"
     ).Build();
 
-    public Task InitializeAsync() => _container.StartAsync();
+    public ApiFactory Factory { get; private set; } = null!;
 
-    public Task DisposeAsync() => _container.DisposeAsync().AsTask();
+    public HttpClient Client { get; private set; } = null!;
 
-    public string ConnectionString => _container.GetConnectionString();
+    public async Task InitializeAsync()
+    {
+        await _container.StartAsync();
+
+        Factory = new ApiFactory(_container.GetConnectionString());
+        Client = Factory.CreateClient();
+
+        await Factory.InitializeDatabaseAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        Client.Dispose();
+        await Factory.DisposeAsync();
+        await _container.DisposeAsync();
+    }
 }
 
 [CollectionDefinition(Name)]
 public sealed class SqlServerCollection : ICollectionFixture<SqlServerFixture>
 {
     public const string Name = "SQL Server";
-}
-
-public abstract class IntegrationTestBase : IAsyncLifetime
-{
-    protected ApiFactory Factory { get; }
-
-    protected HttpClient Client { get; }
-
-    protected IntegrationTestBase(SqlServerFixture sqlServer)
-    {
-        Factory = new ApiFactory(sqlServer.ConnectionString);
-        Client = Factory.CreateClient();
-    }
-
-    public Task InitializeAsync() => Factory.InitializeDatabaseAsync();
-
-    public async Task DisposeAsync()
-    {
-        Client.Dispose();
-        await Factory.DisposeAsync();
-    }
 }

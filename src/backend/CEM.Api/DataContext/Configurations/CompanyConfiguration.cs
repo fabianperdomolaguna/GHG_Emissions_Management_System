@@ -17,7 +17,8 @@ public sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
 
         builder.Property(c => c.Name)
             .HasColumnName("name")
-            .HasColumnType("varchar(255)");
+            .HasColumnType("varchar(255)")
+            .UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
         builder.Property(c => c.Description)
             .HasColumnName("description")

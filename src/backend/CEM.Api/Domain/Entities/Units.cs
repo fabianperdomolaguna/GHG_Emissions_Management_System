@@ -6,5 +6,4 @@ public sealed class Unit
     public string Name { get; set; } = null!;
     public string Symbol { get; set; } = null!;
     public string Category { get; set; } = null!;
-
 }

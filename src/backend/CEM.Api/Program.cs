@@ -1,5 +1,6 @@
 using CEM.Api.Configuration;
 using CEM.Api.Endpoints;
+using CEM.Api.ErrorHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 

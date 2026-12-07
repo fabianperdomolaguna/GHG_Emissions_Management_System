@@ -6,6 +6,7 @@ services:
       - "0"
     environment:
       ConnectionStrings__EmissionsData: "Server=mssql,1433;Database=emissions_data;User ID=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
       TESTCONTAINERS_HOST_OVERRIDE: "host.docker.internal"
     volumes:
       - ..:/workspaces:cached

@@ -1,13 +1,26 @@
 using CEM.Api.DataContext;
-using CEM.Api.Domain;
+using CEM.Api.Domain.Entities;
+using CEM.Api.ErrorHandling;
 using Microsoft.EntityFrameworkCore;
 
 namespace CEM.Api.Endpoints;
 
 public sealed record CreateCompanyRequest(
     string? Name,
-    string? Description
+    string? Description = null
 );
+
+public sealed record CompanyResponse(
+    byte Id,
+    string Name,
+    string? Description = null
+);
+
+public static class CompanyMappings
+{
+    public static CompanyResponse ToResponse(this Company company) =>
+        new(company.Id, company.Name, company.Description);
+}
 
 public static class CompaniesEndpoints
 {
@@ -25,15 +38,17 @@ public static class CompaniesEndpoints
                 .OrderBy(c => c.Name)
                 .ToListAsync(cancellationToken);
 
-            return Results.Ok(companies);
-        });
+            return Results.Ok(companies.Select(c => c.ToResponse()).ToList());
+        })
+        .WithName("GetCompanies")
+        .Produces<List<CompanyResponse>>(StatusCodes.Status200OK);
 
         group.MapGet("/{id:int}", async (
             int id,
             CemDbContext db,
             CancellationToken cancellationToken) =>
         {
-            if (id < byte.MinValue || id > byte.MaxValue)
+            if (id < 0 || id > byte.MaxValue)
             {
                 return Results.NotFound();
             }
@@ -43,41 +58,25 @@ public static class CompaniesEndpoints
                 .FirstOrDefaultAsync(c => c.Id == (byte)id, cancellationToken);
 
             return company is null
-                ? Results.NotFound()
-                : Results.Ok(company);
-        });
+                ? CompanyErrors.NotFound.ToHttpResult()
+                : Results.Ok(company.ToResponse());
+        })
+        .WithName("GetCompanyById")
+        .Produces<CompanyResponse>(StatusCodes.Status200OK)
+        .ProducesProblem(StatusCodes.Status404NotFound);
         
         group.MapPost("/", async (
             CreateCompanyRequest request,
             CemDbContext db,
             CancellationToken cancellationToken) =>
         {
-            var existingNames = await db.Companies
-                .AsNoTracking()
-                .Select(c => c.Name)
-                .ToListAsync(cancellationToken);
-            
-            var result = CompanyCreator.Create(
-                request.Name,
-                request.Description,
-                existingNames);
-            
+            var result = Company.Create(request.Name, request.Description);
             if (result.IsFailure)
             {
-                return result.Error!.Code switch
-                {
-                    "Company.InvalidName" or "Company.NameTooLong" =>
-                        Results.BadRequest(result.Error.Description),
-
-                    "Company.DuplicateName" =>
-                        Results.Conflict(result.Error.Description),
-
-                    _ => Results.Problem()
-                };
+                return result.Error.ToHttpResult();
             }
-            
-            var company = result.Value!;
 
+            var company = result.Value;
             var saved = await db.AddAndSaveAsync(
                 company,
                 CompanyErrors.DuplicateName,
@@ -85,14 +84,18 @@ public static class CompaniesEndpoints
 
             if (saved.IsFailure)
             {
-                return Results.Conflict(saved.Error!.Description);
+                return saved.Error.ToHttpResult();
             }
 
             return Results.Created(
                 $"/api/companies/{company.Id}",
-                company);
-        });
-        
+                company.ToResponse());
+        })
+        .WithName("CreateCompany")
+        .Produces<CompanyResponse>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status400BadRequest)
+        .ProducesProblem(StatusCodes.Status409Conflict);
+
         return endpoints;
     }
 }

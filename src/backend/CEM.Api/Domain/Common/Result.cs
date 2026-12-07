@@ -1,6 +1,6 @@
-namespace CEM.Api.Domain.Common;
+using System.Diagnostics.CodeAnalysis;
 
-public sealed record Error(string Code, string Description);
+namespace CEM.Api.Domain.Common;
 
 public sealed class Result<T>
 {
@@ -15,8 +15,12 @@ public sealed class Result<T>
 
     public Error? Error { get; }
 
+    [MemberNotNullWhen(true, nameof(Value))]
+    [MemberNotNullWhen(false, nameof(Error))]
     public bool IsSuccess { get; }
 
+    [MemberNotNullWhen(false, nameof(Value))]
+    [MemberNotNullWhen(true, nameof(Error))]
     public bool IsFailure => !IsSuccess;
 
     public static Result<T> Success(T value)
@@ -24,4 +28,7 @@ public sealed class Result<T>
 
     public static Result<T> Failure(Error error)
         => new(default, error, false);
+    
+    public static implicit operator Result<T>(Error error)
+        => Failure(error);
 }

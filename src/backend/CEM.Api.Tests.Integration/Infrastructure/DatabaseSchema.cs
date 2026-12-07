@@ -25,6 +25,13 @@ public static class DatabaseSchema
         await using var connection = new SqlConnection(containerConnectionString);
         await connection.OpenAsync();
 
+        // The test database is created case-sensitive on purpose: it proves that
+        // companies.name declares its collation instead of inheriting the server's.
+        await using var create = connection.CreateCommand();
+        create.CommandText =
+            $"IF DB_ID(N'{DatabaseName}') IS NULL CREATE DATABASE [{DatabaseName}] COLLATE SQL_Latin1_General_CP1_CS_AS;";
+        await create.ExecuteNonQueryAsync();
+
         foreach (var batch in SplitBatches(script))
         {
             try

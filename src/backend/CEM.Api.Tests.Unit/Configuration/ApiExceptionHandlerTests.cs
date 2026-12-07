@@ -1,96 +1,67 @@
 using System.Text.Json;
-using CEM.Api.Configuration;
+using CEM.Api.ErrorHandling;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace CEM.Api.Tests.Unit.Configuration;
+namespace CEM.Api.Tests.Unit.ErrorHandling;
 
 public sealed class ApiExceptionHandlerTests
 {
-    [Fact]
-    public async Task TryHandleAsync_WithBadHttpRequestException_KeepsClientErrorStatusCode()
+    public static TheoryData<Exception, int, string> ExceptionCases => new()
     {
-        // Arrange
-        var context = CreateContext();
-        var handler = CreateHandler();
-
-        // Act
-        var handled = await handler.TryHandleAsync(
-            context,
-            new BadHttpRequestException(
-                "Malformed request body.",
-                StatusCodes.Status400BadRequest),
-            CancellationToken.None);
-
-        // Assert
-        Assert.True(handled);
-        Assert.Equal(
+        {
+            new BadHttpRequestException("Malformed request body.", StatusCodes.Status400BadRequest),
             StatusCodes.Status400BadRequest,
-            context.Response.StatusCode);
-    }
-
-    [Fact]
-    public async Task TryHandleAsync_WithUnexpectedException_ReturnsInternalServerError()
-    {
-        // Arrange
-        var context = CreateContext();
-        var handler = CreateHandler();
-
-        // Act
-        var handled = await handler.TryHandleAsync(
-            context,
+            "The request is invalid."
+        },
+        {
             new InvalidOperationException("Unexpected failure."),
-            CancellationToken.None);
-
-        // Assert
-        Assert.True(handled);
-        Assert.Equal(
             StatusCodes.Status500InternalServerError,
-            context.Response.StatusCode);
-    }
+            "An unexpected error occurred."
+        }
+    };
 
-    [Fact]
-    public async Task TryHandleAsync_WithUnexpectedException_WritesStatusTitleAndTraceId()
+    [Theory]
+    [MemberData(nameof(ExceptionCases))]
+    public async Task TryHandleAsync_WritesExpectedStatusAndProblemDetails(
+        Exception exception,
+        int expectedStatus,
+        string expectedTitle)
     {
-        // Arrange
-        var context = CreateContext();
-        context.TraceIdentifier = "trace-for-test";
-        var handler = CreateHandler();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddApiExceptionHandling();
+        await using var provider = services.BuildServiceProvider();
 
-        // Act
-        await handler.TryHandleAsync(
-            context,
-            new InvalidOperationException("Unexpected failure."),
-            CancellationToken.None);
+        var handler = new ApiExceptionHandler(
+            NullLogger<ApiExceptionHandler>.Instance,
+            provider.GetRequiredService<IProblemDetailsService>());
 
-        // Assert
-        context.Response.Body.Position = 0;
-
-        using var document = await JsonDocument.ParseAsync(
-            context.Response.Body);
-
-        var body = document.RootElement;
-
-        Assert.Equal(500, body.GetProperty("status").GetInt32());
-        Assert.Equal(
-            "An unexpected error occurred.",
-            body.GetProperty("title").GetString());
-        Assert.False(
-            string.IsNullOrWhiteSpace(
-                body.GetProperty("traceId").GetString()));
-    }
-
-    private static DefaultHttpContext CreateContext()
-    {
-        var context = new DefaultHttpContext();
+        var context = new DefaultHttpContext
+        {
+            RequestServices = provider,
+            TraceIdentifier = "trace-for-test"
+        };
+        context.Request.Path = "/api/companies";
         context.Response.Body = new MemoryStream();
 
-        return context;
-    }
+        var handled = await handler.TryHandleAsync(
+            context,
+            exception,
+            CancellationToken.None);
 
-    private static ApiExceptionHandler CreateHandler()
-    {
-        return new ApiExceptionHandler(
-            NullLogger<ApiExceptionHandler>.Instance);
+        Assert.True(handled);
+        Assert.Equal(expectedStatus, context.Response.StatusCode);
+
+        context.Response.Body.Position = 0;
+        using var document = await JsonDocument.ParseAsync(context.Response.Body);
+        var root = document.RootElement;
+
+        Assert.Equal(expectedStatus, root.GetProperty("status").GetInt32());
+        Assert.Equal(expectedTitle, root.GetProperty("title").GetString());
+        Assert.Equal("/api/companies", root.GetProperty("instance").GetString());
+        Assert.False(root.TryGetProperty("type", out _));
+        Assert.False(root.TryGetProperty("traceId", out _));
     }
 }
