@@ -1,5 +1,15 @@
-using CEM.Api.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using CEM.Api.Features.Companies;
+using CEM.Api.Features.Emissions;
+using CEM.Api.Features.EmissionsCategories;
+using CEM.Api.Features.GasActivitySources;
+using CEM.Api.Features.Gases;
+using CEM.Api.Features.Locations;
+using CEM.Api.Features.MonthlyActivityLevels;
+using CEM.Api.Features.Scopes;
+using CEM.Api.Features.ScopesCategories;
+using CEM.Api.Features.SourceEmissions;
+using CEM.Api.Features.Units;
 
 namespace CEM.Api.DataContext;
 

@@ -1,9 +1,6 @@
 USE [emissions_data];
 GO
 
-USE [emissions_data];
-GO
-
 DECLARE @north_plant UNIQUEIDENTIFIER = (
     SELECT TOP 1 [id]
     FROM [locations]
@@ -24,16 +21,16 @@ DECLARE @process_heater UNIQUEIDENTIFIER = (
       AND [location_id] = @north_plant
 );
 
-DECLARE @metric_tons SMALLINT = 
+DECLARE @metric_tons SMALLINT =
     (SELECT TOP 1 [id] FROM [units] WHERE [name] = 'metric tons');
 
 INSERT INTO [emissions] (
-    [emission_value], 
-    [unit_id], 
-    [calc_date], 
-    [year], 
-    [month], 
-    [source_emission_id], 
+    [emission_value],
+    [unit_id],
+    [calc_date],
+    [year],
+    [month],
+    [source_emission_id],
     [gas_id]
 )
 SELECT

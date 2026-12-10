@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace CEM.Api.ErrorHandling;
 
 public static class ExceptionHandlingConfiguration

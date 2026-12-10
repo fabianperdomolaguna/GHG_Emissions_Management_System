@@ -1,5 +1,5 @@
 using CEM.Api.DataContext;
-using CEM.Api.Domain.Entities;
+using CEM.Api.Features.Companies;
 
 namespace CEM.Api.Tests.Integration.Data;
 

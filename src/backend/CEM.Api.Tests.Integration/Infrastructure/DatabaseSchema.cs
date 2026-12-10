@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 
 namespace CEM.Api.Tests.Integration.Infrastructure;

@@ -36,7 +36,7 @@ The backend is a minimal-API service built with ASP.NET Core and EF Core. The sc
 | --- | --- |
 | API | .NET 10, ASP.NET Core minimal APIs, EF Core 10 (SQL Server provider), Scalar / OpenAPI |
 | Database | SQL Server 2025 (`2025-CU11-ubuntu-24.04`), plain T-SQL DDL and seed scripts |
-| Front end | Angular 22 with server-side rendering (`@angular/ssr`), pnpm |
+| Front end | Angular 22 with pnpm |
 | Unit tests | xUnit, no database |
 | Integration tests | xUnit + Testcontainers (SQL Server container), `WebApplicationFactory` |
 | Tooling | Dev Containers, Docker Compose, tbls for schema documentation, GitHub Actions |
@@ -44,7 +44,7 @@ The backend is a minimal-API service built with ASP.NET Core and EF Core. The sc
 ## 3. Requirements
 
 * [Docker](https://docs.docker.com/engine/install/) with Docker Compose (Docker Desktop or Docker Engine).
-* [Visual Studio Code](https://code.visualstudio.com/) with the **Container Tools** extension (recommended path), or a local .NET 10 SDK and Node.js 26 with pnpm if you prefer to run things outside the containers.
+* [Visual Studio Code](https://code.visualstudio.com/) with the **Container Tools** extension (if you use antoher code editor that support devcontainers e.g.[Zed](https://zed.dev/) comment `customizations` property in `devcontainer.json`), or a local .NET 10 SDK and Node.js 26 with pnpm if you prefer to run things outside the containers.
 * For development the compose file runs SQL Server, the .NET container and the Angular container; the integration tests start an additional SQL Server container, and with low memory that container may fail to start.
 * `.devcontainer/.env` with `MSSQL_SA_PASSWORD` defined. It is not committed, so create it with a strong password of your own.
 
@@ -74,7 +74,7 @@ With the `http` launch profile the API listens on port **5101**, and with the `h
 
 ### Create the database
 
-The integration tests build their own database automatically; the development database is created by running the scripts yourself against `mssql,1433` (user `sa`, password from `.devcontainer/.env`) with any SQL client — the dev container ships the MSSQL extension for VS Code.
+The integration tests build their own database automatically; the development database is created by running the scripts yourself against `mssql,1433` (user `sa`, password from `.devcontainer/.env`) with any SQL client (e.g. install [DBeaver](https://dbeaver.io/) or [dbflux](https://github.com/0xErwin1/dbflux/), additionally the dev container ships the MSSQL extension for VS Code for your use.
 
 1. `database/scripts/schema/schemas.sql` — creates `emissions_data` and the eleven tables.
 2. `database/seed/development/01_companies.sql` … `11_emissions.sql` — in file-name order, sample data for local work.
@@ -113,9 +113,6 @@ pnpm start
 Requests, responses, name rules, status codes and the project layout live in their own documentation:
 
 * **[docs/backend/README.md](docs/backend/README.md)** — index of the backend documentation.
-* [company_endpoints.md](docs/backend/company_endpoints.md) — payloads, responses and company name rules.
-* [errors.md](docs/backend/errors.md) — error responses, how domain errors are mapped to statuses and how the unique index catches duplicate names.
-* [structure.md](docs/backend/structure.md) — project layout, endpoint metadata (`WithName`/`Produces`) and EF Core conventions.
 
 ## 7. Database
 
