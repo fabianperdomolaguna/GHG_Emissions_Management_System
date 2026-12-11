@@ -4,6 +4,9 @@ services:
     container_name: dotnet_api
     group_add:
       - "0"
+      - "964"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       ConnectionStrings__EmissionsData: "Server=mssql,1433;Database=emissions_data;User ID=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True"
       MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"

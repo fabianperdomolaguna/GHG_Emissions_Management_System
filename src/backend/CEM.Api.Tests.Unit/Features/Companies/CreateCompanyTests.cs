@@ -2,7 +2,7 @@ using CEM.Api.Features.Companies;
 
 namespace CEM.Api.Tests.Unit.Features.Companies;
 
-public sealed class CompanyTests
+public sealed class CreateCompanyTests
 {
     [Fact]
     public void CreateCompany_WithValidPaddedData_TrimsNameAndDescription()

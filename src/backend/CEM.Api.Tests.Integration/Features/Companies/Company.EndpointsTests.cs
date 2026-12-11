@@ -207,4 +207,201 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnOk_WhenRequestIsValid()
+    {
+        byte companyId;
+        var initialName = $"Initial Company {Guid.NewGuid():N}";
+        var updatedName = $"Updated Company {Guid.NewGuid():N}";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, initialName, "Initial description");
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{companyId}",
+            new UpdateCompanyRequest(updatedName, "  Updated description  "));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var updatedCompany = await response.Content.ReadFromJsonAsync<CompanyResponse>();
+        Assert.NotNull(updatedCompany);
+        Assert.Equal(companyId, updatedCompany.Id);
+        Assert.Equal(updatedName, updatedCompany.Name);
+        Assert.Equal("Updated description", updatedCompany.Description);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnNotFound_WhenCompanyDoesNotExist()
+    {
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            "/api/companies/255",
+            new UpdateCompanyRequest("Updated Name", "Updated description"));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(256)]
+    [InlineData(-1)]
+    public async Task UpdateCompany_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
+    {
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{id}",
+            new UpdateCompanyRequest("Updated Name", "Updated description"));
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnBadRequest_WhenNameIsEmpty()
+    {
+        byte companyId;
+        var initialName = $"Company Empty Name {Guid.NewGuid():N}";
+        const string initialDescription = "Initial description";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{companyId}",
+            new UpdateCompanyRequest("", "Updated description"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
+        Assert.NotNull(current);
+        Assert.Equal(initialName, current.Name);
+        Assert.Equal(initialDescription, current.Description);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnConflict_WhenNameExistsWithDifferentCase()
+    {
+        byte targetCompanyId;
+        var existingName = $"Existing Case {Guid.NewGuid():N}";
+        var targetInitialName = $"Target Company {Guid.NewGuid():N}";
+        const string targetInitialDescription = "Target initial description";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            await TestData.CreateCompanyAsync(db, existingName, "Existing description");
+            var target = await TestData.CreateCompanyAsync(db, targetInitialName, targetInitialDescription);
+            targetCompanyId = target.Id;
+        }
+
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{targetCompanyId}",
+            new UpdateCompanyRequest(existingName.ToUpperInvariant(), "Updated description"));
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+        var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{targetCompanyId}");
+        Assert.NotNull(current);
+        Assert.Equal(targetInitialName, current.Name);
+        Assert.Equal(targetInitialDescription, current.Description);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnBadRequest_WhenNameExceedsSchemaLimit()
+    {
+        byte companyId;
+        var initialName = $"Company Long Name {Guid.NewGuid():N}";
+        const string initialDescription = "Initial description";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{companyId}",
+            new UpdateCompanyRequest(new string('A', 300), "Updated description"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
+        Assert.NotNull(current);
+        Assert.Equal(initialName, current.Name);
+        Assert.Equal(initialDescription, current.Description);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnBadRequest_WhenBodyIsMalformedJson()
+    {
+        byte companyId;
+        var initialName = $"Company Malformed Json {Guid.NewGuid():N}";
+        const string initialDescription = "Initial description";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            companyId = company.Id;
+        }
+
+        using var content = new StringContent(
+            "{\"name\": \"Acme\",",
+            Encoding.UTF8,
+            "application/json");
+
+        var response = await sqlServer.Client.PutAsync($"/api/companies/{companyId}", content);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
+        Assert.NotNull(current);
+        Assert.Equal(initialName, current.Name);
+        Assert.Equal(initialDescription, current.Description);
+    }
+
+    [Fact]
+    public async Task DeleteCompany_ShouldReturnNoContent_WhenCompanyExists()
+    {
+        byte companyId;
+        var name = $"Company To Delete {Guid.NewGuid():N}";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, name, "Company to delete");
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.DeleteAsync($"/api/companies/{companyId}");
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+        var getResponse = await sqlServer.Client.GetAsync($"/api/companies/{companyId}");
+        Assert.Equal(HttpStatusCode.NotFound, getResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task DeleteCompany_ShouldReturnNotFound_WhenCompanyDoesNotExist()
+    {
+        var response = await sqlServer.Client.DeleteAsync("/api/companies/255");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Theory]
+    [InlineData(256)]
+    [InlineData(-1)]
+    public async Task DeleteCompany_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
+    {
+        var response = await sqlServer.Client.DeleteAsync($"/api/companies/{id}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }

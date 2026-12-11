@@ -9,6 +9,8 @@ Base URL: `https://localhost:3000`
 | GET | /api/companies  | [Retrieves a list of all companies](#retrieves-a-list-of-all-companies) |
 | GET | /api/companies/{id} | [Retrieves a company by its ID](#retrieves-a-company-by-its-id) |
 | POST | /api/companies | [Create a new company](#create-a-new-company) |
+| PUT | /api/companies/{id} | [Update an existing company](#update-an-existing-company) |
+| DELETE | /api/companies/{id} | [Deletes an existing company](#deletes-an-existing-company) |
 
 ## Retrieves a list of all companies
 
@@ -63,6 +65,8 @@ requests.get("http://localhost:5101/api/companies/1")
 { "id": 1, "name": "Bocado", "description": "Oil&Gas company" }
 ```
 
+**Status codes**
+
 | Status  | Title | Code |
 | :--- | :--- | :--- |
 | 200 |  | OK |
@@ -107,8 +111,85 @@ Content-Type: application/json
   "Description": "Oil Midstream Company"
 }
 ```
+
+**Status codes**
+
 | Status  | Title | Code |
 | :--- | :--- | :--- |
 | 201 |  | Created (Location header included) |
 | 400 | Company name cannot be null or whitespace | Company.InvalidName |
+| 400 | Company name cannot exceed 255 characters. | Company.NameTooLong |
 | 409 | A company with this name already exists | Company.DuplicateName |
+
+## Update an existing company
+
+Updates an existing company and returns the updated resource with its ID.
+
+**Endpoint**
+
+PUT /api/companies/{id}
+
+**Example request (python)**
+
+```python
+import requests
+
+requests.put("http://localhost:5101/api/companies/1",
+    headers={
+      "Content-Type": "application/json"
+    },
+    json={
+      "name": "Lumina Change",
+      "description": "Chemical production company"
+    }
+)
+```
+
+**Example response**
+
+```json
+{
+  "id": 1,
+  "name": "Lumina Change",
+  "description": "Chemical production company"
+}
+```
+
+**Status codes**
+
+| Status  | Title | Code |
+| :--- | :--- | :--- |
+| 200 |  | OK |
+| 400 | Company name cannot be null or whitespace | Company.InvalidName |
+| 400 | Company name cannot exceed 255 characters. | Company.NameTooLong |
+| 404 | The company does not exist | Company.NotFound |
+| 409 | A company with this name already exists | Company.DuplicateName |
+
+## Deletes an existing company
+
+Deletes an existing company by its unique identifier.
+
+**Endpoint**
+
+DELETE /api/companies/{id}
+
+**Example request (python)**
+
+```python
+import requests
+
+requests.delete("http://localhost:5101/api/companies/1")
+```
+
+**Example response**
+
+```json
+No Body
+```
+
+**Status codes**
+
+| Status  | Title | Code |
+| :--- | :--- | :--- |
+| 204 |  | No Content |
+| 404 | The company does not exist | Company.NotFound |

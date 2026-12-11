@@ -36,6 +36,25 @@ public static class DbContextResultExtensions
         }
     }
 
+    public static async Task<Result<bool>> SaveChangesWithConflictAsync(
+        this DbContext db,
+        Error uniqueViolationError,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+
+            return Result<bool>.Success(true);
+        }
+        // 2627: unique constraint.
+        catch (DbUpdateException exception)
+            when (IsUniqueViolation(exception))
+        {
+            return Result<bool>.Failure(uniqueViolationError);
+        }
+    }
+
     private static bool IsUniqueViolation(DbUpdateException exception)
         => exception.InnerException is SqlException { Number: 2601 or 2627 };
 }

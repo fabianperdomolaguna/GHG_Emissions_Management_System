@@ -16,6 +16,35 @@ public sealed class Company
 
     public static Result<Company> Create(string? name, string? description)
     {
+        var nameResult = NormalizeName(name);
+        if (nameResult.IsFailure)
+            return nameResult.Error;
+
+        var normalizedDescription = NormalizeDescription(description);
+
+        return Result<Company>.Success(new Company
+        {
+            Name = nameResult.Value!,
+            Description = normalizedDescription
+        });
+    }
+
+    public Result<Company> Update(string? name, string? description)
+    {
+        var nameResult = NormalizeName(name);
+        if (nameResult.IsFailure)
+            return nameResult.Error;
+
+        var normalizedDescription = NormalizeDescription(description);
+
+        Name = nameResult.Value!;
+        Description = normalizedDescription;
+
+        return Result<Company>.Success(this);
+    }
+
+    private static Result<string> NormalizeName(string? name)
+    {
         var normalizedName = name?.Trim();
 
         if (string.IsNullOrWhiteSpace(normalizedName))
@@ -24,16 +53,13 @@ public sealed class Company
         if (normalizedName.Length > MaxNameLength)
             return CompanyErrors.NameTooLong;
 
-        var normalizedDescription = string.IsNullOrWhiteSpace(description)
+        return Result<string>.Success(normalizedName);
+    }
+
+    private static string? NormalizeDescription(string? description) =>
+        string.IsNullOrWhiteSpace(description)
             ? null
             : description.Trim();
-
-        return Result<Company>.Success(new Company
-        {
-            Name = normalizedName,
-            Description = normalizedDescription
-        });
-    }
 
     internal static Company CreateUnsafe(string name, string? description = null)
     {
@@ -61,7 +87,7 @@ public static class CompanyErrors
         "Company.DuplicateName",
         "A company with this name already exists.",
         ErrorType.Conflict);
-    
+
     public static readonly Error NotFound = new(
         "Company.NotFound",
         "The company does not exist.",
