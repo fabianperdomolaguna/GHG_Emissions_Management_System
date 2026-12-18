@@ -9,31 +9,31 @@
 		"mssql"
     ],
 	"workspaceFolder": "/workspaces",
-	"customizations": {
-		"vscode": {
-			"settings": {
-				"mssql.connections": [
-          			{
-            			"server": "mssql,1433",
-            			"database": "master",
-            			"authenticationType": "SqlLogin",
-            			"user": "sa",
-            			"password": "",
-            			"emptyPasswordInput": false,
-            			"savePassword": false,
-            			"profileName": "mssql-container",
-            			"trustServerCertificate": true
-          			}
-        		]
-			},
-			"extensions": [
-				"ms-dotnettools.csdevkit",
-				"ms-azuretools.vscode-docker",
-				"redhat.vscode-yaml",
-				"ms-mssql.mssql"
-			]
-		}
-	},
+	// "customizations": {
+	// 	"vscode": {
+	// 		"settings": {
+	// 			"mssql.connections": [
+ //          			{
+ //            			"server": "mssql,1433",
+ //            			"database": "master",
+ //            			"authenticationType": "SqlLogin",
+ //            			"user": "sa",
+ //            			"password": "",
+ //            			"emptyPasswordInput": false,
+ //            			"savePassword": false,
+ //            			"profileName": "mssql-container",
+ //            			"trustServerCertificate": true
+ //          			}
+ //        		]
+	// 		},
+	// 		"extensions": [
+	// 			"ms-dotnettools.csdevkit",
+	// 			"ms-azuretools.vscode-docker",
+	// 			"redhat.vscode-yaml",
+	// 			"ms-mssql.mssql"
+	// 		]
+	// 	}
+	// },
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},

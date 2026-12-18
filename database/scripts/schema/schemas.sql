@@ -17,8 +17,9 @@ GO
 
 -- Core tables without foreign keys
 CREATE TABLE [companies] (
-    [id] TINYINT IDENTITY(1,1) NOT NULL,
+    [id] SMALLINT IDENTITY(1,1) NOT NULL,
     [name] VARCHAR(255) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+    [country] VARCHAR(150) NULL,
     [description] VARCHAR(MAX) NULL,
     CONSTRAINT [PK_companies] PRIMARY KEY ([id]),
     CONSTRAINT [UQ_companies_name] UNIQUE ([name])
@@ -67,7 +68,7 @@ GO
 CREATE TABLE [locations] (
     [id] UNIQUEIDENTIFIER NOT NULL,
     [name] VARCHAR(255) NOT NULL,
-    [company_id] TINYINT NOT NULL,
+    [company_id] SMALLINT NOT NULL,
     CONSTRAINT [PK_locations] PRIMARY KEY ([id]),
     CONSTRAINT [UQ_locations_name] UNIQUE ([name]),
     CONSTRAINT [FK_locations_companies] 

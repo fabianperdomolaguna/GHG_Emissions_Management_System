@@ -4,8 +4,9 @@
 
 | Name | Type | Default | Nullable | Children | Parents | Comment |
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
-| id | tinyint |  | false | [locations](locations.md) |  |  |
+| id | smallint |  | false | [locations](locations.md) |  |  |
 | name | varchar(255) |  | false |  |  |  |
+| country | varchar(150) |  | true |  |  |  |
 | description | varchar(MAX) |  | true |  |  |  |
 
 ## Constraints

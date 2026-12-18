@@ -53,6 +53,7 @@ Table "dbo"."monthly_activity_levels" {
 Table "dbo"."companies" {
   "id" smallint [pk, not null]
   "name" varchar(255) [unique, not null]
+  "country" varchar(150)
   "description" varchar(500)
 }
 

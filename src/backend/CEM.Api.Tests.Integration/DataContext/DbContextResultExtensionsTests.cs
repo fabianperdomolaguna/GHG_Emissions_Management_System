@@ -15,6 +15,7 @@ public sealed class DbContextResultExtensionsTests(SqlServerFixture sqlServer)
     {
         var company = Company.Create(
             $"Persisted {Guid.NewGuid():N}",
+            "Created through the adapter",
             "Created through the adapter").Value!;
 
         await using var scope = sqlServer.Factory.Services.CreateAsyncScope();
@@ -26,7 +27,7 @@ public sealed class DbContextResultExtensionsTests(SqlServerFixture sqlServer)
 
         Assert.True(result.IsSuccess);
         Assert.Same(company, result.Value);
-        Assert.NotEqual((byte)0, company.Id);
+        Assert.NotEqual((short)0, company.Id);
 
         var persisted = await db.Companies
             .AsNoTracking()
@@ -43,9 +44,9 @@ public sealed class DbContextResultExtensionsTests(SqlServerFixture sqlServer)
         await using var scope = sqlServer.Factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
 
-        await TestData.CreateCompanyAsync(db, name, "First");
+        await TestData.CreateCompanyAsync(db, name, "Country", "First");
 
-        var duplicate = Company.Create(name, "Second").Value!;
+        var duplicate = Company.Create(name, "New Country", "Second").Value!;
 
         var result = await db.AddAndSaveAsync(
             duplicate,
@@ -64,7 +65,7 @@ public sealed class DbContextResultExtensionsTests(SqlServerFixture sqlServer)
 
         var longerThanColumn = Company.CreateUnsafe(
             new string('A', 256),
-            "Longer than the column");
+            description: "Longer than the column");
 
         await Assert.ThrowsAsync<DbUpdateException>(() =>
             db.AddAndSaveAsync(

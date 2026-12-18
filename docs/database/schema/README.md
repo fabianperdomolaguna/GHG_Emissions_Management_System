@@ -4,7 +4,7 @@
 
 | Name | Columns | Comment | Type |
 | ---- | ------- | ------- | ---- |
-| [companies](companies.md) | 3 |  | BASIC TABLE |
+| [companies](companies.md) | 4 |  | BASIC TABLE |
 | [scopes](scopes.md) | 3 |  | BASIC TABLE |
 | [emissions_categories](emissions_categories.md) | 3 |  | BASIC TABLE |
 | [units](units.md) | 4 |  | BASIC TABLE |

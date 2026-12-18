@@ -1,0 +1,133 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">
+          <button type="button" (click)="toggleSort('name')">
+            <span>Company Name</span>
+            @if (sortColumn() === 'name') {
+              <mat-icon>{{ sortAsc() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            }
+          </button>
+        </th>
+        <th scope="col">
+          <button type="button" (click)="toggleSort('country')">
+            <span>Country</span>
+            @if (sortColumn() === 'country') {
+              <mat-icon>{{ sortAsc() ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            }
+          </button>
+        </th>
+        <th scope="col">Description</th>
+        <th scope="col">Scopes</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (loading()) {
+        <tr>
+          <td colspan="5" class="table-message">Loading companies…</td>
+        </tr>
+      } @else if (loadError(); as message) {
+        <tr>
+          <td colspan="5" class="table-message">
+            {{ message }}
+            <button type="button" class="btn btn--primary" (click)="load()">Retry</button>
+          </td>
+        </tr>
+      } @else {
+        @for (company of filteredCompanies(); track company.id) {
+          <tr class="data-row">
+            <td>{{ company.name }}</td>
+            <td>{{ company.country ?? '—' }}</td>
+            <td>{{ company.description ?? '—' }}</td>
+            <td></td>
+            <td>
+              <button
+                type="button"
+                class="icon-btn"
+                aria-label="Edit"
+                title="Edit"
+                [disabled]="saving()"
+                (click)="openEdit(company)"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn--danger"
+                aria-label="Delete"
+                title="Delete"
+                [disabled]="saving()"
+                (click)="removeCompany(company)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="table-message">No matching companies found</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+<dialog #companyDialog closedby="closerequest" (close)="closeForm()">
+  <form (submit)="save($event)">
+    <h1>{{ editingId() === null ? 'New Company' : 'Edit Company' }}</h1>
+
+    <label for="company-name">Company Name</label>
+    <input
+      id="company-name"
+      name="name"
+      type="text"
+      class="text-input"
+      [value]="form().name"
+      (input)="setField('name', $event)"
+      [class.text-input--invalid]="!!errors().name"
+      autofocus
+    />
+    @if (errors().name; as error) {
+      <span class="field-error">{{ error }}</span>
+    }
+
+    <label for="company-country">Country</label>
+    <input
+      id="company-country"
+      name="country"
+      type="text"
+      class="text-input"
+      [value]="form().country"
+      (input)="setField('country', $event)"
+      [class.text-input--invalid]="!!errors().country"
+    />
+    @if (errors().country; as error) {
+      <span class="field-error">{{ error }}</span>
+    }
+
+    <label for="company-description">Description</label>
+    <input
+      id="company-description"
+      name="description"
+      type="text"
+      class="text-input"
+      [value]="form().description"
+      (input)="setField('description', $event)"
+      [class.text-input--invalid]="!!errors().description"
+    />
+    @if (errors().description; as error) {
+      <span class="field-error">{{ error }}</span>
+    }
+
+    <footer>
+      <button type="button" class="btn btn--ghost" [disabled]="saving()" (click)="closeForm()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">Save</button>
+    </footer>
+  </form>
+</dialog>

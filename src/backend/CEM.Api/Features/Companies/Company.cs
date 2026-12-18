@@ -5,39 +5,51 @@ namespace CEM.Api.Features.Companies;
 public sealed class Company
 {
     public const int MaxNameLength = 255;
+    public const int MaxCountryLength = 150;
 
-    public byte Id { get; private set; }
+    public short Id { get; private set; }
     public string Name { get; private set; } = null!;
+    public string? Country { get; private set; }
     public string? Description { get; private set; }
 
     private Company()
     {
     }
 
-    public static Result<Company> Create(string? name, string? description)
+    public static Result<Company> Create(string? name, string? country, string? description)
     {
         var nameResult = NormalizeName(name);
         if (nameResult.IsFailure)
             return nameResult.Error;
+
+        var countryResult = NormalizeCountry(country);
+        if (countryResult.IsFailure)
+            return countryResult.Error;
 
         var normalizedDescription = NormalizeDescription(description);
 
         return Result<Company>.Success(new Company
         {
-            Name = nameResult.Value!,
+            Name = nameResult.Value,
+            Country = countryResult.Value,
             Description = normalizedDescription
         });
     }
 
-    public Result<Company> Update(string? name, string? description)
+    public Result<Company> Update(string? name, string? country, string? description)
     {
         var nameResult = NormalizeName(name);
         if (nameResult.IsFailure)
             return nameResult.Error;
 
+        var countryResult = NormalizeCountry(country);
+        if (countryResult.IsFailure)
+            return countryResult.Error;
+
         var normalizedDescription = NormalizeDescription(description);
 
-        Name = nameResult.Value!;
+        Name = nameResult.Value;
+        Country = countryResult.Value;
         Description = normalizedDescription;
 
         return Result<Company>.Success(this);
@@ -56,16 +68,30 @@ public sealed class Company
         return Result<string>.Success(normalizedName);
     }
 
+    private static Result<string?> NormalizeCountry(string? country)
+    {
+        var normalizedCountry = country?.Trim();
+
+        if (string.IsNullOrWhiteSpace(normalizedCountry))
+            return Result<string?>.Success(null);
+
+        if (normalizedCountry.Length > MaxCountryLength)
+            return CompanyErrors.CountryTooLong;
+
+        return Result<string?>.Success(normalizedCountry);
+    }
+
     private static string? NormalizeDescription(string? description) =>
         string.IsNullOrWhiteSpace(description)
             ? null
             : description.Trim();
 
-    internal static Company CreateUnsafe(string name, string? description = null)
+    internal static Company CreateUnsafe(string name, string? country = null, string? description = null)
     {
         return new Company
         {
             Name = name,
+            Country = country,
             Description = description
         };
     }
@@ -83,6 +109,11 @@ public static class CompanyErrors
         $"Company name cannot exceed {Company.MaxNameLength} characters.",
         ErrorType.Validation);
 
+    public static readonly Error CountryTooLong = new(
+        "Company.CountryTooLong",
+        $"Company country cannot exceed {Company.MaxCountryLength} characters.",
+        ErrorType.Validation);
+
     public static readonly Error DuplicateName = new(
         "Company.DuplicateName",
         "A company with this name already exists.",
@@ -92,4 +123,10 @@ public static class CompanyErrors
         "Company.NotFound",
         "The company does not exist.",
         ErrorType.NotFound);
+
+    // Temporary: how to delete companies that have related data will be evaluated later.
+    public static readonly Error HasLocations = new(
+        "Company.HasLocations",
+        "The company has locations and cannot be deleted.",
+        ErrorType.Conflict);
 }

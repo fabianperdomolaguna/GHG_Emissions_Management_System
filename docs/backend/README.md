@@ -13,8 +13,8 @@ https://localhost:7037
 ## Related documentation
 
 * [Database schema](../database/schema/README.md) — generated table-by-table reference and ER diagram.
-* [Api Project Structure](project_structure.md) - Project layout, EF Core mapping against schemas.sql, Result/Error flow, OpenAPI metadata, and unit/integration tests.
-* [Error handling](error_handling.md) - Formats unhandled exceptions,Result/Error failures as application/problem+json, and enforcing uniqueness via database constraints.
+* [Architecture](architecture.md) - How the backend is structured: composition root, style, data access, configuration, a request traced end to end, tests and glossary.
+* [Error handling](error_handling.md) - Formats unhandled exceptions, validation errors and Result/Error failures as application/problem+json, and enforces uniqueness via database constraints.
 
 ## Endpoints
 

@@ -1,0 +1,30 @@
+:root {
+  --color-primary: #4338ca;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #eef2ff;
+  --color-on-primary-container: #3730a3;
+  --color-secondary: #475569;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #f1f5f9;
+  --color-on-secondary-container: #0f172a;
+  --color-surface: #f4f6fa;
+  --color-surface-card: #ffffff;
+  --color-surface-low: #f8fafc;
+  --color-surface-container: #eef2f7;
+  --color-surface-high: #e2e8f0;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+  --color-outline: #94a3b8;
+  --color-outline-variant: #e2e8f0;
+  --color-danger: #dc2626;
+  --color-danger-container: #fef2f2;
+  --color-success: #16a34a;
+  --color-mint: #a5b4fc;
+  --radius-card: 20px;
+  --radius-control: 10px;
+  --radius-brand: 16px;
+  --font-body: 'Roboto', system-ui, sans-serif;
+  --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+  --shadow-overlay: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+  --overlay: rgba(15, 23, 42, 0.5);
+}

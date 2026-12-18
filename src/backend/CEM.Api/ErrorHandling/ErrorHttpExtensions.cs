@@ -6,20 +6,17 @@ public static class ErrorHttpExtensions
 {
     public static IResult ToHttpResult(this Error error)
     {
-        var statusCode = error.Type switch
+        var (statusCode, title) = error.Type switch
         {
-            ErrorType.Validation => StatusCodes.Status400BadRequest,
-            ErrorType.Conflict => StatusCodes.Status409Conflict,
-            ErrorType.NotFound => StatusCodes.Status404NotFound,
-            _ => StatusCodes.Status500InternalServerError
+            ErrorType.Validation => (StatusCodes.Status400BadRequest, "Bad Request"),
+            ErrorType.Conflict => (StatusCodes.Status409Conflict, "Conflict"),
+            ErrorType.NotFound => (StatusCodes.Status404NotFound, "Not Found"),
+            _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
         };
 
         return Results.Problem(
             statusCode: statusCode,
-            title: error.Description,
-            extensions: new Dictionary<string, object?>
-            {
-                ["code"] = error.Code
-            });
+            title: title,
+            detail: error.Description);
     }
 }

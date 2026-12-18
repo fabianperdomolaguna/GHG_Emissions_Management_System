@@ -2,7 +2,7 @@
   "id": "0",
   "name": "Diagram 1",
   "createdAt": "2026-11-25T13:04:05.783Z",
-  "updatedAt": "2026-12-02T22:32:49.515Z",
+  "updatedAt": "2026-12-16T03:10:07.543Z",
   "databaseType": "sql_server",
   "tables": [
     {
@@ -397,8 +397,8 @@
           "id": "32",
           "name": "company_id",
           "type": {
-            "id": "tinyint",
-            "name": "tinyint"
+            "id": "smallint",
+            "name": "smallint"
           },
           "unique": false,
           "nullable": false,
@@ -539,8 +539,8 @@
           "id": "43",
           "name": "id",
           "type": {
-            "id": "tinyint",
-            "name": "tinyint"
+            "id": "smallint",
+            "name": "smallint"
           },
           "unique": true,
           "nullable": false,
@@ -562,6 +562,19 @@
         },
         {
           "id": "45",
+          "name": "country",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "unique": false,
+          "nullable": true,
+          "primaryKey": false,
+          "createdAt": 1797390515136,
+          "characterMaximumLength": "150"
+        },
+        {
+          "id": "46",
           "name": "description",
           "type": {
             "id": "varchar",
@@ -576,7 +589,7 @@
       ],
       "indexes": [
         {
-          "id": "46",
+          "id": "47",
           "name": "",
           "fieldIds": [
             "43"
@@ -594,13 +607,13 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "47",
+      "id": "48",
       "name": "emissions",
       "x": -684.1249999999998,
       "y": -157.62498664855954,
       "fields": [
         {
-          "id": "48",
+          "id": "49",
           "name": "id",
           "type": {
             "id": "bigint",
@@ -613,7 +626,7 @@
           "increment": true
         },
         {
-          "id": "49",
+          "id": "50",
           "name": "emission_value",
           "type": {
             "id": "numeric",
@@ -627,7 +640,7 @@
           "scale": 4
         },
         {
-          "id": "50",
+          "id": "51",
           "name": "unit_id",
           "type": {
             "id": "smallint",
@@ -639,7 +652,7 @@
           "createdAt": 1795624065374
         },
         {
-          "id": "51",
+          "id": "52",
           "name": "calc_date",
           "type": {
             "id": "smalldatetime",
@@ -651,7 +664,7 @@
           "createdAt": 1795624098463
         },
         {
-          "id": "52",
+          "id": "53",
           "name": "year",
           "type": {
             "id": "smallint",
@@ -663,7 +676,7 @@
           "createdAt": 1795624317267
         },
         {
-          "id": "53",
+          "id": "54",
           "name": "month",
           "type": {
             "id": "tinyint",
@@ -675,7 +688,7 @@
           "createdAt": 1795624336629
         },
         {
-          "id": "54",
+          "id": "55",
           "name": "source_emission_id",
           "type": {
             "id": "uniqueidentifier",
@@ -687,7 +700,7 @@
           "createdAt": 1795624362538
         },
         {
-          "id": "55",
+          "id": "56",
           "name": "gas_id",
           "type": {
             "id": "smallint",
@@ -701,10 +714,10 @@
       ],
       "indexes": [
         {
-          "id": "56",
+          "id": "57",
           "name": "",
           "fieldIds": [
-            "48"
+            "49"
           ],
           "unique": true,
           "isPrimaryKey": true,
@@ -719,13 +732,13 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "57",
+      "id": "58",
       "name": "gases",
       "x": -686.25,
       "y": 182.5,
       "fields": [
         {
-          "id": "58",
+          "id": "59",
           "name": "id",
           "type": {
             "id": "smallint",
@@ -738,7 +751,7 @@
           "increment": true
         },
         {
-          "id": "59",
+          "id": "60",
           "name": "name",
           "type": {
             "id": "varchar",
@@ -751,7 +764,7 @@
           "characterMaximumLength": "255"
         },
         {
-          "id": "60",
+          "id": "61",
           "name": "description",
           "type": {
             "id": "varchar",
@@ -766,10 +779,10 @@
       ],
       "indexes": [
         {
-          "id": "61",
+          "id": "62",
           "name": "",
           "fieldIds": [
-            "58"
+            "59"
           ],
           "unique": true,
           "isPrimaryKey": true,
@@ -785,13 +798,13 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "62",
+      "id": "63",
       "name": "scopes_categories",
       "x": 134.31250000000006,
       "y": -347.6951889991759,
       "fields": [
         {
-          "id": "63",
+          "id": "64",
           "name": "emissions_category_id",
           "type": {
             "id": "smallint",
@@ -803,7 +816,7 @@
           "createdAt": 1795969107182
         },
         {
-          "id": "64",
+          "id": "65",
           "name": "scope_id",
           "type": {
             "id": "tinyint",
@@ -817,11 +830,11 @@
       ],
       "indexes": [
         {
-          "id": "65",
+          "id": "66",
           "name": "",
           "fieldIds": [
-            "63",
-            "64"
+            "64",
+            "65"
           ],
           "unique": true,
           "isPrimaryKey": true,
@@ -839,55 +852,55 @@
   ],
   "relationships": [
     {
-      "id": "66",
+      "id": "67",
       "name": "FK_emissions_gases_id",
       "sourceSchema": "dbo",
-      "sourceTableId": "57",
+      "sourceTableId": "58",
       "targetSchema": "dbo",
-      "targetTableId": "47",
-      "sourceFieldId": "58",
-      "targetFieldId": "55",
+      "targetTableId": "48",
+      "sourceFieldId": "59",
+      "targetFieldId": "56",
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1795987917047,
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "67",
+      "id": "68",
       "name": "FK_emissions_source_emissions_id",
       "sourceSchema": "dbo",
       "sourceTableId": "6",
       "targetSchema": "dbo",
-      "targetTableId": "47",
+      "targetTableId": "48",
       "sourceFieldId": "7",
-      "targetFieldId": "54",
+      "targetFieldId": "55",
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1795987795477,
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "68",
+      "id": "69",
       "name": "FK_emissions_units_id",
       "sourceSchema": "dbo",
       "sourceTableId": "13",
       "targetSchema": "dbo",
-      "targetTableId": "47",
+      "targetTableId": "48",
       "sourceFieldId": "14",
-      "targetFieldId": "50",
+      "targetFieldId": "51",
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1795987829390,
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "69",
+      "id": "70",
       "name": "FK_gas_activity_source_gases_id",
       "sourceSchema": "dbo",
-      "sourceTableId": "57",
+      "sourceTableId": "58",
       "targetSchema": "dbo",
       "targetTableId": "19",
-      "sourceFieldId": "58",
+      "sourceFieldId": "59",
       "targetFieldId": "21",
       "sourceCardinality": "one",
       "targetCardinality": "many",
@@ -895,7 +908,7 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "70",
+      "id": "71",
       "name": "FK_gas_activity_source_source_emissions_id",
       "sourceSchema": "dbo",
       "sourceTableId": "6",
@@ -909,7 +922,7 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "71",
+      "id": "72",
       "name": "FK_locations_companies_id",
       "sourceSchema": "dbo",
       "sourceTableId": "42",
@@ -923,7 +936,7 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "72",
+      "id": "73",
       "name": "FK_monthly_activity_levels_gas_activity_source_id",
       "sourceSchema": "dbo",
       "sourceTableId": "19",
@@ -937,7 +950,7 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "73",
+      "id": "74",
       "name": "FK_monthly_activity_levels_units_id",
       "sourceSchema": "dbo",
       "sourceTableId": "13",
@@ -951,35 +964,35 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "74",
+      "id": "75",
       "name": "FK_scopes_categories_emissions_categories_id",
       "sourceSchema": "dbo",
       "sourceTableId": "24",
       "targetSchema": "dbo",
-      "targetTableId": "62",
+      "targetTableId": "63",
       "sourceFieldId": "25",
-      "targetFieldId": "63",
+      "targetFieldId": "64",
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1795987437871,
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "75",
+      "id": "76",
       "name": "FK_scopes_categories_scopes_id",
       "sourceSchema": "dbo",
       "sourceTableId": "1",
       "targetSchema": "dbo",
-      "targetTableId": "62",
+      "targetTableId": "63",
       "sourceFieldId": "2",
-      "targetFieldId": "64",
+      "targetFieldId": "65",
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1795987332119,
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "76",
+      "id": "77",
       "name": "FK_source_emissions_emissions_categories_id",
       "sourceSchema": "dbo",
       "sourceTableId": "24",
@@ -993,7 +1006,7 @@
       "diagramId": "tf0rxab5v1we"
     },
     {
-      "id": "77",
+      "id": "78",
       "name": "FK_source_emissions_locations_id",
       "sourceSchema": "dbo",
       "sourceTableId": "29",

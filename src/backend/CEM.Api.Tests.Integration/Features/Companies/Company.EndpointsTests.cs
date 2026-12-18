@@ -4,6 +4,9 @@ using System.Text;
 using System.Text.Json;
 using CEM.Api.DataContext;
 using CEM.Api.Features.Companies;
+using CEM.Api.Features.Companies.CreateCompany;
+using CEM.Api.Features.Companies.UpdateCompany;
+using CEM.Api.Features.Locations;
 using CEM.Api.Tests.Integration.Data;
 using CEM.Api.Tests.Integration.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,8 +26,8 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            await TestData.CreateCompanyAsync(db, nameB, "Second company");
-            await TestData.CreateCompanyAsync(db, nameA, "First company");
+            await TestData.CreateCompanyAsync(db, nameB, "Second Country", "Second company");
+            await TestData.CreateCompanyAsync(db, nameA, "First Country", "First company");
         }
 
         var response = await sqlServer.Client.GetAsync("/api/companies");
@@ -46,13 +49,13 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task GetCompanyById_ShouldReturnCompany()
     {
-        byte companyId;
+        short companyId;
         var name = $"Company By Id {Guid.NewGuid():N}";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, name, "Company description");
+            var company = await TestData.CreateCompanyAsync(db, name, "Company Country", "Company description");
             companyId = company.Id;
         }
 
@@ -69,13 +72,13 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task GetCompanyById_ShouldReturnNotFound_WhenCompanyDoesNotExist()
     {
-        var response = await sqlServer.Client.GetAsync("/api/companies/255");
+        var response = await sqlServer.Client.GetAsync("/api/companies/32000");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Theory]
-    [InlineData(256)]
+    [InlineData(32768)]
     [InlineData(-1)]
     public async Task GetCompanyById_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
     {
@@ -89,6 +92,7 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     {
         var request = new CreateCompanyRequest(
             $"New Company {Guid.NewGuid():N}",
+            "United States",
             "Company description");
 
         var response = await sqlServer.Client.PostAsJsonAsync(
@@ -101,6 +105,7 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         Assert.NotNull(company);
         Assert.True(company.Id > 0);
         Assert.Equal(request.Name, company.Name);
+        Assert.Equal(request.Country, company.Country);
         Assert.Equal(request.Description, company.Description);
 
         Assert.Equal(
@@ -111,7 +116,7 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task CreateCompany_ShouldReturnBadRequest_WhenNameIsEmpty()
     {
-        var request = new CreateCompanyRequest("", "Company description");
+        var request = new CreateCompanyRequest("", "Company Country", "Company description");
 
         var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
@@ -134,10 +139,28 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     }
 
     [Fact]
+    public async Task CreateCompany_ShouldReturnBadRequest_WhenCountryExceedsSchemaLimit()
+    {
+        var request = new CreateCompanyRequest(
+            $"Country Too Long {Guid.NewGuid():N}",
+            new string('A', Company.MaxCountryLength + 1),
+            "Company description");
+
+        var response = await sqlServer.Client.PostAsJsonAsync(
+            "/api/companies",
+            request);
+        
+        Console.WriteLine(response.StatusCode);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task CreateCompany_ShouldReturnBadRequest_WhenNameExceedsSchemaLimit()
     {
         var request = new CreateCompanyRequest(
             new string('A', 300),
+            "Company Country",
             "Company description");
 
         var response = await sqlServer.Client.PostAsJsonAsync(
@@ -155,21 +178,22 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            await TestData.CreateCompanyAsync(db, companyName, "Original description");
+            await TestData.CreateCompanyAsync(db, companyName, "Original Country", "Original description");
         }
 
         var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            new CreateCompanyRequest(companyName, "Another description"));
+            new CreateCompanyRequest(companyName, "Another Country", "Another description"));
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
 
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal(409, body.GetProperty("status").GetInt32());
-        Assert.Equal(CompanyErrors.DuplicateName.Description, body.GetProperty("title").GetString());
-        Assert.Equal(CompanyErrors.DuplicateName.Code, body.GetProperty("code").GetString());
+        Assert.Equal("Conflict", body.GetProperty("title").GetString());
+        Assert.Equal(CompanyErrors.DuplicateName.Description, body.GetProperty("detail").GetString());
+        Assert.False(body.TryGetProperty("code", out _));
         Assert.False(body.TryGetProperty("type", out _));
-        Assert.False(body.TryGetProperty("traceId", out _));
+        Assert.True(body.TryGetProperty("traceId", out _));
     }
 
     [Fact]
@@ -180,12 +204,12 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            await TestData.CreateCompanyAsync(db, companyName, "Original description");
+            await TestData.CreateCompanyAsync(db, companyName, "Original Country", "Original description");
         }
 
         var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            new CreateCompanyRequest($"{companyName} ", "Another description"));
+            new CreateCompanyRequest($"{companyName} ", "Another Country", "Another description"));
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
@@ -198,12 +222,12 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            await TestData.CreateCompanyAsync(db, companyName, "Original description");
+            await TestData.CreateCompanyAsync(db, companyName, "Original Country", "Original description");
         }
 
         var response = await sqlServer.Client.PostAsJsonAsync(
             "/api/companies",
-            new CreateCompanyRequest(companyName.ToUpperInvariant(), "Another description"));
+            new CreateCompanyRequest(companyName.ToUpperInvariant(), "Another Country", "Another description"));
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
@@ -211,20 +235,20 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task UpdateCompany_ShouldReturnOk_WhenRequestIsValid()
     {
-        byte companyId;
+        short companyId;
         var initialName = $"Initial Company {Guid.NewGuid():N}";
         var updatedName = $"Updated Company {Guid.NewGuid():N}";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, initialName, "Initial description");
+            var company = await TestData.CreateCompanyAsync(db, initialName, "Initial Country", "Initial description");
             companyId = company.Id;
         }
 
         var response = await sqlServer.Client.PutAsJsonAsync(
             $"/api/companies/{companyId}",
-            new UpdateCompanyRequest(updatedName, "  Updated description  "));
+            new UpdateCompanyRequest(updatedName, "  Canada  ", "  Updated description  "));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
@@ -232,6 +256,7 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
         Assert.NotNull(updatedCompany);
         Assert.Equal(companyId, updatedCompany.Id);
         Assert.Equal(updatedName, updatedCompany.Name);
+        Assert.Equal("Canada", updatedCompany.Country);
         Assert.Equal("Updated description", updatedCompany.Description);
     }
 
@@ -239,20 +264,20 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     public async Task UpdateCompany_ShouldReturnNotFound_WhenCompanyDoesNotExist()
     {
         var response = await sqlServer.Client.PutAsJsonAsync(
-            "/api/companies/255",
-            new UpdateCompanyRequest("Updated Name", "Updated description"));
+            "/api/companies/32000",
+            new UpdateCompanyRequest("Updated Name", "Updated Country", "Updated description"));
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Theory]
-    [InlineData(256)]
+    [InlineData(32768)]
     [InlineData(-1)]
     public async Task UpdateCompany_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
     {
         var response = await sqlServer.Client.PutAsJsonAsync(
             $"/api/companies/{id}",
-            new UpdateCompanyRequest("Updated Name", "Updated description"));
+            new UpdateCompanyRequest("Updated Name", "Updated Country", "Updated description"));
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
@@ -260,94 +285,127 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task UpdateCompany_ShouldReturnBadRequest_WhenNameIsEmpty()
     {
-        byte companyId;
+        short companyId;
         var initialName = $"Company Empty Name {Guid.NewGuid():N}";
+        const string initialCountry = "Initial Country";
         const string initialDescription = "Initial description";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialCountry, initialDescription);
             companyId = company.Id;
         }
 
         var response = await sqlServer.Client.PutAsJsonAsync(
             $"/api/companies/{companyId}",
-            new UpdateCompanyRequest("", "Updated description"));
+            new UpdateCompanyRequest("", "Updated Country", "Updated description"));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
 
         var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
         Assert.NotNull(current);
         Assert.Equal(initialName, current.Name);
+        Assert.Equal(initialCountry, current.Country);
         Assert.Equal(initialDescription, current.Description);
     }
 
     [Fact]
     public async Task UpdateCompany_ShouldReturnConflict_WhenNameExistsWithDifferentCase()
     {
-        byte targetCompanyId;
+        short targetCompanyId;
         var existingName = $"Existing Case {Guid.NewGuid():N}";
         var targetInitialName = $"Target Company {Guid.NewGuid():N}";
+        const string targetInitialCountry = "Target initial country";
         const string targetInitialDescription = "Target initial description";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            await TestData.CreateCompanyAsync(db, existingName, "Existing description");
-            var target = await TestData.CreateCompanyAsync(db, targetInitialName, targetInitialDescription);
+            await TestData.CreateCompanyAsync(db, existingName, "Existing Country", "Existing description");
+            var target = await TestData.CreateCompanyAsync(db, targetInitialName, targetInitialCountry, targetInitialDescription);
             targetCompanyId = target.Id;
         }
 
         var response = await sqlServer.Client.PutAsJsonAsync(
             $"/api/companies/{targetCompanyId}",
-            new UpdateCompanyRequest(existingName.ToUpperInvariant(), "Updated description"));
+            new UpdateCompanyRequest(existingName.ToUpperInvariant(), "Updated Country", "Updated description"));
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
 
         var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{targetCompanyId}");
         Assert.NotNull(current);
         Assert.Equal(targetInitialName, current.Name);
+        Assert.Equal(targetInitialCountry, current.Country);
         Assert.Equal(targetInitialDescription, current.Description);
     }
 
     [Fact]
     public async Task UpdateCompany_ShouldReturnBadRequest_WhenNameExceedsSchemaLimit()
     {
-        byte companyId;
+        short companyId;
         var initialName = $"Company Long Name {Guid.NewGuid():N}";
+        const string initialCountry = "Initial country";
         const string initialDescription = "Initial description";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialCountry, initialDescription);
             companyId = company.Id;
         }
 
         var response = await sqlServer.Client.PutAsJsonAsync(
             $"/api/companies/{companyId}",
-            new UpdateCompanyRequest(new string('A', 300), "Updated description"));
+            new UpdateCompanyRequest(new string('A', 300), "Updated country", "Updated description"));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
 
         var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
         Assert.NotNull(current);
         Assert.Equal(initialName, current.Name);
+        Assert.Equal(initialCountry, current.Country);
         Assert.Equal(initialDescription, current.Description);
     }
 
     [Fact]
-    public async Task UpdateCompany_ShouldReturnBadRequest_WhenBodyIsMalformedJson()
+    public async Task UpdateCompany_ShouldReturnBadRequest_WhenCountryExceedsSchemaLimit()
     {
-        byte companyId;
-        var initialName = $"Company Malformed Json {Guid.NewGuid():N}";
+        short companyId;
+        var initialName = $"Company Long Country {Guid.NewGuid():N}";
         const string initialDescription = "Initial description";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, initialName, initialDescription);
+            var company = await TestData.CreateCompanyAsync(db, initialName, null, initialDescription);
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.PutAsJsonAsync(
+            $"/api/companies/{companyId}",
+            new UpdateCompanyRequest(initialName, new string('A', Company.MaxCountryLength + 1), "Updated description"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+
+        var current = await sqlServer.Client.GetFromJsonAsync<CompanyResponse>($"/api/companies/{companyId}");
+        Assert.NotNull(current);
+        Assert.Equal(initialName, current.Name);
+        Assert.Null(current.Country);
+    }
+
+    [Fact]
+    public async Task UpdateCompany_ShouldReturnBadRequest_WhenBodyIsMalformedJson()
+    {
+        short companyId;
+        var initialName = $"Company Malformed Json {Guid.NewGuid():N}";
+        const string initialCountry = "Initial country";
+        const string initialDescription = "Initial description";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, initialName, initialCountry, initialDescription);
             companyId = company.Id;
         }
 
@@ -369,13 +427,13 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     [Fact]
     public async Task DeleteCompany_ShouldReturnNoContent_WhenCompanyExists()
     {
-        byte companyId;
+        short companyId;
         var name = $"Company To Delete {Guid.NewGuid():N}";
 
         await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
-            var company = await TestData.CreateCompanyAsync(db, name, "Company to delete");
+            var company = await TestData.CreateCompanyAsync(db, name, "Country", "Company to delete");
             companyId = company.Id;
         }
 
@@ -388,15 +446,47 @@ public sealed class CompaniesEndpointsTests(SqlServerFixture sqlServer)
     }
 
     [Fact]
+    public async Task DeleteCompany_ShouldReturnConflict_WhenCompanyHasLocations()
+    {
+        short companyId;
+        var name = $"Company With Location {Guid.NewGuid():N}";
+
+        await using (var scope = sqlServer.Factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CemDbContext>();
+            var company = await TestData.CreateCompanyAsync(db, name, "Country", "Company with location");
+
+            db.Locations.Add(new Location
+            {
+                Id = Guid.NewGuid(),
+                Name = $"Location {Guid.NewGuid():N}",
+                CompanyId = company.Id
+            });
+            await db.SaveChangesAsync();
+            companyId = company.Id;
+        }
+
+        var response = await sqlServer.Client.DeleteAsync($"/api/companies/{companyId}");
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(CompanyErrors.HasLocations.Description, body.GetProperty("detail").GetString());
+
+        var getResponse = await sqlServer.Client.GetAsync($"/api/companies/{companyId}");
+        Assert.Equal(HttpStatusCode.OK, getResponse.StatusCode);
+    }
+
+    [Fact]
     public async Task DeleteCompany_ShouldReturnNotFound_WhenCompanyDoesNotExist()
     {
-        var response = await sqlServer.Client.DeleteAsync("/api/companies/255");
+        var response = await sqlServer.Client.DeleteAsync("/api/companies/32000");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
     [Theory]
-    [InlineData(256)]
+    [InlineData(32768)]
     [InlineData(-1)]
     public async Task DeleteCompany_ShouldReturnNotFound_WhenIdIsOutOfRange(int id)
     {

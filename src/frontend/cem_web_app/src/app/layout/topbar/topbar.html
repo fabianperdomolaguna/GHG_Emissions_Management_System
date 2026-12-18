@@ -1,0 +1,45 @@
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="topbar-title-group">
+      <button type="button" class="icon-btn" (click)="shell.toggleMobileSidebar()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span>{{ shell.headerConfig().section }}</span>
+      <mat-icon>chevron_right</mat-icon>
+      <h1>{{ shell.headerConfig().title }}</h1>
+    </div>
+
+    @if (shell.headerConfig().countText) {
+      <span class="count-badge">{{ shell.headerConfig().countText }}</span>
+    }
+  </div>
+
+  @if (shell.headerConfig().showSearch || shell.headerConfig().primaryButtonLabel) {
+    <div class="topbar-toolbar">
+      @if (shell.headerConfig().showSearch) {
+        <div class="search-box">
+          <mat-icon>search</mat-icon>
+          <input
+            type="search"
+            [value]="shell.searchQuery()"
+            (input)="onSearch($event)"
+            [placeholder]="shell.headerConfig().searchPlaceholder"
+          />
+          @if (shell.searchQuery()) {
+            <button type="button" (click)="clearSearch()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </div>
+      }
+
+      @if (shell.headerConfig().primaryButtonLabel; as label) {
+        <button type="button" class="btn btn--primary" (click)="shell.triggerPrimaryAction()">
+          <mat-icon>add</mat-icon>
+          <span>{{ label }}</span>
+        </button>
+      }
+    </div>
+  }
+</header>

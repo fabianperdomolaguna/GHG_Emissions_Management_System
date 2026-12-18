@@ -74,7 +74,7 @@
 <text text-anchor="start" x="496.6" y="-86.2" font-family="Arial" font-size="14.00" fill="#666666">[varchar(255)]</text>
 <polygon fill="none" stroke="black" points="450.69,-43.2 450.69,-74 658.82,-74 658.82,-43.2 450.69,-43.2"/>
 <text text-anchor="start" x="457.69" y="-55.4" font-family="Arial" font-size="14.00">company_id </text>
-<text text-anchor="start" x="537.07" y="-55.4" font-family="Arial" font-size="14.00" fill="#666666">[tinyint]</text>
+<text text-anchor="start" x="537.07" y="-55.4" font-family="Arial" font-size="14.00" fill="#666666">[smallint]</text>
 </g>
 <!-- source_emissions&#45;&gt;locations -->
 <g id="edge4" class="edge">

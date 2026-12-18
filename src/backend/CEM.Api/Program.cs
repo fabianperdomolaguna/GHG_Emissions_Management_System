@@ -1,6 +1,7 @@
+using Carter;
 using CEM.Api.Configuration;
 using CEM.Api.ErrorHandling;
-using CEM.Api.Features.Companies;
+using CEM.Api.Extensions;
 using CEM.Api.OpenApi;
 using Microsoft.OpenApi;
 
@@ -24,14 +25,19 @@ builder.Services.AddOpenApi(options =>
 
 builder.Services.AddApiExceptionHandling();
 builder.Services.AddDatabase(builder.Configuration);
+builder.Services.AddFrontendCors(builder.Configuration);
+builder.Services.AddCarter();
+builder.Services.AddHandlersAndValidatorsFromAssemblyContaining(typeof(Program));
 
 var app = builder.Build();
+
+app.UseCors(CorsConfiguration.FrontendPolicy);
 
 app.UseExceptionHandler();
 
 app.MapApiDocumentation();
 
-app.MapCompaniesEndpoints();
+app.MapCarter();
 
 app.Run();
 

@@ -20,7 +20,7 @@ public sealed class LocationMapping : IEntityTypeConfiguration<Location>
 
         builder.Property(l => l.CompanyId)
             .HasColumnName("company_id")
-            .HasColumnType("tinyint");
+            .HasColumnType("smallint");
 
         builder.HasOne(l => l.Company)
             .WithMany()

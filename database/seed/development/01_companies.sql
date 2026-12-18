@@ -1,8 +1,8 @@
 USE [emissions_data];
 GO
 
-INSERT INTO [companies] ([name], [description])
+INSERT INTO [companies] ([name], [country], [description])
 VALUES
-    ('Lumina', 'Chemical production company'),
-    ('Bocado', 'Oil&Gas company');
+    ('Lumina', 'United States', 'Chemical production company'),
+    ('Bocado', 'Canada', 'Oil&Gas company');
 GO

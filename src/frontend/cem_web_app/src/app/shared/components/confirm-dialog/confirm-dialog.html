@@ -1,0 +1,19 @@
+<dialog #confirmDialog class="dialog" closedby="any" (close)="onClose()">
+  @if (confirm.request(); as request) {
+    <header>
+      <span>
+        <mat-icon>delete_outline</mat-icon>
+      </span>
+      <h2>{{ request.title }}</h2>
+    </header>
+    <p>{{ request.message }}</p>
+    <footer>
+      <button type="button" class="btn btn--ghost" (click)="confirm.respond(false)">
+        {{ request.cancelLabel }}
+      </button>
+      <button type="button" class="btn btn--danger" (click)="confirm.respond(true)">
+        {{ request.confirmLabel }}
+      </button>
+    </footer>
+  }
+</dialog>

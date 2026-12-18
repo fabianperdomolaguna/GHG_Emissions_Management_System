@@ -7,13 +7,18 @@
       "columns": [
         {
           "name": "id",
-          "type": "tinyint",
+          "type": "smallint",
           "nullable": false
         },
         {
           "name": "name",
           "type": "varchar(255)",
           "nullable": false
+        },
+        {
+          "name": "country",
+          "type": "varchar(150)",
+          "nullable": true
         },
         {
           "name": "description",
@@ -334,7 +339,7 @@
         },
         {
           "name": "company_id",
-          "type": "tinyint",
+          "type": "smallint",
           "nullable": false
         }
       ],

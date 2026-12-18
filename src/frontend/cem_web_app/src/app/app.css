@@ -1,0 +1,28 @@
+.app-shell {
+  display: flex;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-shell-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.app-shell-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 709px) {
+  .app-shell {
+    gap: 12px;
+    padding: 12px;
+  }
+}

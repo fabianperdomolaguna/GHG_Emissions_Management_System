@@ -1,10 +1,10 @@
 USE [emissions_data];
 GO
 
-DECLARE @chemical_company TINYINT =
+DECLARE @chemical_company SMALLINT =
     (SELECT TOP 1 [id] FROM [companies] WHERE [name] = 'Lumina');
 
-DECLARE @oil_gas_company TINYINT =
+DECLARE @oil_gas_company SMALLINT =
     (SELECT TOP 1[id] FROM [companies] WHERE [name] = 'Bocado');
 
 INSERT INTO [locations] ([id], [name], [company_id])

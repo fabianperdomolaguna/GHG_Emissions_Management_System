@@ -62,6 +62,6 @@ public sealed class ApiExceptionHandlerTests
         Assert.Equal(expectedTitle, root.GetProperty("title").GetString());
         Assert.Equal("/api/companies", root.GetProperty("instance").GetString());
         Assert.False(root.TryGetProperty("type", out _));
-        Assert.False(root.TryGetProperty("traceId", out _));
+        Assert.True(root.TryGetProperty("traceId", out _));
     }
 }

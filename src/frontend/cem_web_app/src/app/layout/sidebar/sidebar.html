@@ -1,0 +1,70 @@
+@if (shell.mobileSidebarOpen()) {
+  <div class="sidebar-backdrop" (click)="shell.closeMobileSidebar()"></div>
+}
+
+<aside
+  class="sidebar"
+  [class.sidebar-collapsed]="shell.sidebarCollapsed()"
+  [class.sidebar-mobile-open]="shell.mobileSidebarOpen()"
+>
+  <header class="sidebar-brand">
+    <a routerLink="/companies" (click)="onBrandClick()">
+      <mat-icon>eco</mat-icon>
+      @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+        <span>CEM Web</span>
+      }
+    </a>
+
+    <button type="button" class="icon-btn sidebar-toggle" (click)="shell.toggleSidebar()">
+      <mat-icon>{{ shell.sidebarCollapsed() ? 'dock_to_right' : 'dock_to_left' }}</mat-icon>
+    </button>
+
+    <button type="button" class="icon-btn sidebar-close" (click)="shell.closeMobileSidebar()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  <nav>
+    <div class="nav-group">
+      @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+        <span>Workspace</span>
+      }
+      @for (item of workspaceNav; track item.label) {
+        @if (item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="nav-item-active"
+            [routerLinkActiveOptions]="{ exact: false }"
+            (click)="shell.closeMobileSidebar()"
+          >
+            <mat-icon>{{ item.icon }}</mat-icon>
+            @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+              <span>{{ item.label }}</span>
+            }
+          </a>
+        } @else {
+          <button type="button" disabled>
+            <mat-icon>{{ item.icon }}</mat-icon>
+            @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+              <span>{{ item.label }}</span>
+            }
+          </button>
+        }
+      }
+    </div>
+
+    <div class="nav-group">
+      @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+        <span>Tools</span>
+      }
+      @for (item of toolsNav; track item.label) {
+        <button type="button" disabled>
+          <mat-icon>{{ item.icon }}</mat-icon>
+          @if (!shell.sidebarCollapsed() || shell.mobileSidebarOpen()) {
+            <span>{{ item.label }}</span>
+          }
+        </button>
+      }
+    </div>
+  </nav>
+</aside>

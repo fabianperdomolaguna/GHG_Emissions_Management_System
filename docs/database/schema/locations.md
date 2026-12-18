@@ -6,7 +6,7 @@
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
 | id | uniqueidentifier |  | false | [source_emissions](source_emissions.md) |  |  |
 | name | varchar(255) |  | false |  |  |  |
-| company_id | tinyint |  | false |  | [companies](companies.md) |  |
+| company_id | smallint |  | false |  | [companies](companies.md) |  |
 
 ## Constraints
 

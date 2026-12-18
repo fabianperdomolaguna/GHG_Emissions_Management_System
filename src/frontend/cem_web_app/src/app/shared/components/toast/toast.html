@@ -1,0 +1,23 @@
+<div
+  #toastBox
+  class="toast"
+  popover="manual"
+  [class.toast-error]="toast.message()?.kind === 'error'"
+  [class.toast-success]="toast.message()?.kind === 'success'"
+>
+  @if (toast.message(); as message) {
+    <mat-icon>
+      {{
+        message.kind === 'success'
+          ? 'check_circle'
+          : message.kind === 'error'
+            ? 'error'
+            : 'info'
+      }}
+    </mat-icon>
+    <span>{{ message.text }}</span>
+    <button type="button" (click)="toast.dismiss()">
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+</div>

@@ -32,8 +32,18 @@ requests.get("http://localhost:5101/api/companies")
 
 ```json
 [
-  { "id": 1, "name": "Bocado", "description": "Oil&Gas company" },
-  { "id": 2, "name": "Lumina", "description": "Chemical production company" }
+  {
+    "id": 1,
+    "name": "Lumina",
+    "country": "United States",
+    "description": "Chemical production company"
+  },
+  {
+    "id": 2,
+    "name": "Bocado",
+    "country": "Canada",
+    "description": "Oil&Gas company"
+  }
 ]
 ```
 
@@ -62,7 +72,12 @@ requests.get("http://localhost:5101/api/companies/1")
 **Example response**
 
 ```json
-{ "id": 1, "name": "Bocado", "description": "Oil&Gas company" }
+{
+  "id": 1,
+  "name": "Lumina",
+  "country": "United States",
+  "description": "Chemical production company"
+}
 ```
 
 **Status codes**
@@ -90,8 +105,9 @@ requests.post("http://localhost:5101/api/companies",
       "Content-Type": "application/json"
     },
     json={
-      "Name": "Zanahoria Oil",
-      "Description": "Oil Midstream Company"
+      "name": "Zanahoria Oil",
+      "country": "United States",
+      "description": "Oil Midstream Company"
     }
 )
 ```
@@ -106,9 +122,10 @@ Content-Type: application/json
 
 ```json
 {
-  "Id": 3,
-  "Name": "Zanahoria Oil",
-  "Description": "Oil Midstream Company"
+  "id": 3,
+  "name": "Zanahoria Oil",
+  "country": "United States",
+  "description": "Oil Midstream Company"
 }
 ```
 
@@ -118,7 +135,8 @@ Content-Type: application/json
 | :--- | :--- | :--- |
 | 201 |  | Created (Location header included) |
 | 400 | Company name cannot be null or whitespace | Company.InvalidName |
-| 400 | Company name cannot exceed 255 characters. | Company.NameTooLong |
+| 400 | Company name cannot exceed 255 characters | Company.NameTooLong |
+| 400 | Company country cannot exceed 150 characters | Company.CountryTooLong |
 | 409 | A company with this name already exists | Company.DuplicateName |
 
 ## Update an existing company
@@ -140,6 +158,7 @@ requests.put("http://localhost:5101/api/companies/1",
     },
     json={
       "name": "Lumina Change",
+      "country": "United States",
       "description": "Chemical production company"
     }
 )
@@ -151,6 +170,7 @@ requests.put("http://localhost:5101/api/companies/1",
 {
   "id": 1,
   "name": "Lumina Change",
+  "country": "United States",
   "description": "Chemical production company"
 }
 ```
@@ -162,6 +182,7 @@ requests.put("http://localhost:5101/api/companies/1",
 | 200 |  | OK |
 | 400 | Company name cannot be null or whitespace | Company.InvalidName |
 | 400 | Company name cannot exceed 255 characters. | Company.NameTooLong |
+| 400 | Company country cannot exceed 150 characters | Company.CountryTooLong |
 | 404 | The company does not exist | Company.NotFound |
 | 409 | A company with this name already exists | Company.DuplicateName |
 
@@ -193,3 +214,4 @@ No Body
 | :--- | :--- | :--- |
 | 204 |  | No Content |
 | 404 | The company does not exist | Company.NotFound |
+| 409 | The company has locations and cannot be deleted | Company.HasLocations |
